@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>千ゼ同人女屬性診斷書</title>
+  <meta name="description" content="喜歡千ゼ的你，究竟屬於哪種光譜？ 10道題目，診斷出你的CP屬性！">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tenseven017.github.io/2027senxen-quiz/">
+  <meta property="og:title" content="千ゼ同人女屬性診斷書">
+  <meta property="og:description" content="喜歡千ゼ的你，究竟屬於哪種光譜？ 10道題目，診斷出你的CP屬性！">
+  <meta property="og:image" content="https://tenseven017.github.io/2027senxen-quiz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✖️</text></svg>">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Pixel font: 俐方體 11 號 (Cubic 11, OFL)。本機檔優先，CDN 備援（與薑餅遊戲同設定） */
+    @font-face {
+      font-family: 'Cubic11';
+      src: url('fonts/Cubic_11.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2') format('woff2');
+      font-display: swap;
+    }
+    /* 按鈕英文：Press Start 2P（OFL，可商用，粗體街機像素字）。本機檔優先，Google Fonts 備援 */
+    @font-face {
+      font-family: 'Press Start 2P';
+      src: url('fonts/PressStart2P.woff2') format('woff2'),
+           url('https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivNm4I81.woff2') format('woff2');
+      font-display: swap;
+    }
+    /* 按鈕英文字：8 的倍數最銳利；12 / 20 在 Retina 螢幕上剛好對齊 */
+    .en-btn   { font-family: 'Press Start 2P', var(--pixel-font) !important; letter-spacing: 0.04em; line-height: 1.4; }
+    .en-btn * { font-family: inherit !important; font-size: inherit !important; }
+    .en-btn-s { font-size: 12px !important; }
+    .en-btn-l { font-size: 20px !important; }
+
+    /* ============ 色彩：宇宙為主、聖誕為點綴 ============ */
+    :root {
+      --pixel-font: 'Cubic11', monospace;
+
+      --bg:         #070618;   /* 深空 */
+      --panel:      rgba(11, 9, 34, 0.62);  /* 主框（半透明，看得到星空） */
+      --panel-solid:#0f0d2e;
+      --raise:      #1a1748;   /* 選項底 */
+      --raise-hi:   #262163;
+      --ink:        #05040f;   /* 像素黑邊 */
+      --line:       #3b3584;
+      --line-hi:    #6c63d9;
+      --frame:      #d8d3ff;   /* 主框亮邊 */
+
+      --text:  #eef0ff;
+      --muted: #a3a5d6;
+      --dim:   #5d5f94;
+
+      --grass:   #8fe14b;  --grass-dk:   #4c8a1f;   /* 千空草綠 */
+      --purple: #b388ff;  --purple-dk: #5b3a9e;
+      --gold:   #ffd166;  --gold-dk:   #b8860b;   /* 星光 / 聖誕金 */
+      --red:    #ff4d6d;  --red-dk:    #a3203d;  --red-hi: #ff8fa3;  /* 聖誕紅 */
+      --green:  #3ddc97;  --green-dk:  #1f8a5c;   /* 聖誕綠 */
+
+      /* ============ 字級：Cubic 11 像素格 11px ============
+         手機：小字 11 / 內文 14.67(=11×4/3，iPhone 3x 螢幕剛好對齊) / 標題 16.5 / 結果大標 22
+         電腦：小字 11 / 內文 16.5 / 標題 22 / 結果大標 33 */
+      --fs-s:  11px;
+      --fs-m:  14.67px;
+      --fs-l:  16.5px;
+      --fs-xl: 22px;
+    }
+    @media (min-width: 640px) {
+      :root {
+        --fs-m:  16.5px;
+        --fs-l:  22px;
+        --fs-xl: 33px;
+      }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      user-select: none;
+    }
+
+    /* 全部元素統一像素字體；關閉假粗體避免像素糊掉 */
+    *, button, input {
+      font-family: var(--pixel-font);
+      font-synthesis: none;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: unset;
+    }
+
+    .fs-s  { font-size: var(--fs-s);  line-height: 1.6; }
+    .fs-m  { font-size: var(--fs-m);  line-height: 1.6; }
+    .fs-l  { font-size: var(--fs-l);  line-height: 1.5; }
+    .fs-xl { font-size: var(--fs-xl); line-height: 1.3; }
+
+    .pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+    /* ============ 背景星空 ============ */
+    #space-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* CRT 掃描線（淡淡的，不搶星空） */
+    .crt-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+      background-size: 100% 3px;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .crt-vignette {
+      position: fixed;
+      inset: 0;
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.75);
+      z-index: 49;
+      pointer-events: none;
+    }
+
+    /* ============ 頂部 HUD 列 ============ */
+    .topbar {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      max-width: 36rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: none;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      text-shadow: 1px 1px 0 var(--ink);
+    }
+    .cap-btn:disabled { opacity: 0.6; cursor: wait; }
+    .sound-btn {
+      color: var(--grass);
+      background: var(--panel-solid);
+      border: 2px solid var(--line-hi);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 2px 8px;
+    }
+    .sound-btn:hover { border-color: var(--grass); }
+    .sound-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+
+    /* ============ 主框 ============ */
+    .pixel-frame {
+      background: var(--panel);
+      border: 4px solid var(--frame);
+      box-shadow:
+        0 0 0 4px var(--ink),
+        0 0 0 8px var(--purple-dk),
+        8px 8px 0 8px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .screen-header {
+      position: relative;
+      background: linear-gradient(180deg, #1c1356 0%, #0f0d2e 100%);
+      border-bottom: 4px solid var(--ink);
+    }
+    .title-main {
+      color: var(--gold);
+      text-shadow: 2px 2px 0 #3a1a5c, 0 0 8px rgba(255, 209, 102, 0.35);
+      letter-spacing: 0.04em;
+    }
+    .title-pre  { color: var(--frame); letter-spacing: 0.06em; text-shadow: 2px 2px 0 var(--ink); }
+    .title-kicker { color: var(--grass); letter-spacing: 0.2em; }
+
+
+    /* 聖誕燈串（掛在標題列下緣） */
+    .xmas-lights {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 12px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .xmas-lights::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 2px;
+      background: #2a4a2a;
+    }
+    .bulb {
+      position: relative;
+      width: 6px;
+      height: 8px;
+      margin-top: 2px;
+      box-shadow: 0 -2px 0 #2a4a2a inset;
+      animation: bulb 1.6s steps(1) infinite;
+    }
+    .bulb.b0 { background: var(--red);   color: var(--red); }
+    .bulb.b1 { background: var(--green); color: var(--green); animation-delay: -0.4s; }
+    .bulb.b2 { background: var(--gold);  color: var(--gold);  animation-delay: -0.8s; }
+    .bulb.b3 { background: var(--grass);  color: var(--grass);  animation-delay: -1.2s; }
+    @keyframes bulb {
+      0%   { opacity: 1;    box-shadow: 0 0 6px currentColor; }
+      50%  { opacity: 0.35; box-shadow: none; }
+    }
+    @keyframes blink {
+      0%  { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    /* ============ 按鈕 ============ */
+    .pixel-btn-red, .pixel-btn-cyan {
+      border: 3px solid var(--ink);
+      transition: transform 0.05s ease;
+      letter-spacing: 0.08em;
+    }
+    .pixel-btn-red {
+      background: var(--red);
+      color: #fff;
+      text-shadow: 1px 1px 0 var(--red-dk);
+      box-shadow: inset -4px -4px 0 var(--red-dk), inset 4px 4px 0 var(--red-hi), 4px 4px 0 var(--ink);
+    }
+    .pixel-btn-red:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: inset -4px -4px 0 var(--red-dk), inset 4px 4px 0 var(--red-hi), 6px 6px 0 var(--ink);
+    }
+    .pixel-btn-red:active {
+      transform: translate(2px, 2px);
+      box-shadow: inset 3px 3px 0 var(--red-dk), 1px 1px 0 var(--ink);
+    }
+    .pixel-btn-cyan {
+      background: var(--grass);
+      color: var(--ink);
+      box-shadow: inset -4px -4px 0 var(--grass-dk), inset 4px 4px 0 #d4f7a8, 4px 4px 0 var(--ink);
+    }
+    .pixel-btn-cyan:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: inset -4px -4px 0 var(--grass-dk), inset 4px 4px 0 #d4f7a8, 6px 6px 0 var(--ink);
+    }
+    .pixel-btn-cyan:active {
+      transform: translate(2px, 2px);
+      box-shadow: inset 3px 3px 0 var(--grass-dk), 1px 1px 0 var(--ink);
+    }
+    /* 宇宙紫按鈕（截圖保存） */
+    .pixel-btn-purple {
+      background: #7b4fd6;
+      color: #fff;
+      border: 3px solid var(--ink);
+      letter-spacing: 0.08em;
+      text-shadow: 1px 1px 0 #3e2575;
+      box-shadow: inset -4px -4px 0 #3e2575, inset 4px 4px 0 var(--purple), 4px 4px 0 var(--ink);
+      transition: transform 0.05s ease;
+    }
+    .pixel-btn-purple:hover {
+      background: #8a5ee6;
+      transform: translate(-2px, -2px);
+      box-shadow: inset -4px -4px 0 #3e2575, inset 4px 4px 0 var(--purple), 6px 6px 0 var(--ink);
+    }
+    .pixel-btn-purple:active {
+      transform: translate(2px, 2px);
+      box-shadow: inset 3px 3px 0 #3e2575, 1px 1px 0 var(--ink);
+    }
+    .pixel-btn-purple:disabled { opacity: 0.6; cursor: wait; }
+
+    /* 「SAVED!」存檔提示（畫面下方的小像素框） */
+    .save-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 12px;
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 0 0 0 2px #fff0b8,
+        inset -2px -2px 0 2px var(--gold-dk),
+        4px 4px 0 rgba(0, 0, 0, 0.6);
+      font-size: var(--fs-m);
+      letter-spacing: 0.15em;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 16px);
+    }
+    .save-toast::before, .save-toast::after {     /* 角落閃光 */
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      box-shadow: 0 0 4px #fff;
+      animation: blink 0.5s steps(1) infinite;
+    }
+    .save-toast::before { top: 5px;  left: 5px; }
+    .save-toast::after  { bottom: 6px; right: 6px; animation-delay: -0.25s; }
+    .save-toast.show { animation: savePop 1.8s steps(1) forwards; }
+    @keyframes savePop {
+      0%   { opacity: 1; transform: translate(-50%, 12px); }
+      4%   { opacity: 1; transform: translate(-50%, -4px); }
+      8%   { opacity: 1; transform: translate(-50%, 0); }
+      82%  { opacity: 1; transform: translate(-50%, 0); }
+      88%  { opacity: 0.5; transform: translate(-50%, 0); }
+      94%  { opacity: 0.2; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, 0); }
+    }
+
+    .blink { animation: blink 0.9s steps(1) infinite; }
+
+    /* ============ 開始頁 ============ */
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+    }
+    .hero canvas { filter: drop-shadow(3px 3px 0 var(--ink)); }
+    .bob   { animation: bob 1.2s steps(2) infinite; }
+    .bob-2 { animation: bob 1.2s steps(2) infinite; animation-delay: -0.6s; }
+    @keyframes bob {
+      0%   { transform: translateY(0); }
+      50%  { transform: translateY(-4px); }
+    }
+    /* 開始頁：白紫主文 + 金色重點，與標題金色呼應 */
+    .lead { color: var(--text); text-shadow: 2px 2px 0 var(--ink); letter-spacing: 0.04em; }
+    .lead em { font-style: normal; color: var(--gold); }
+    .chip {
+      display: inline-block;
+      color: var(--muted);
+      background: rgba(5, 4, 15, 0.7);
+      border: 2px solid var(--line-hi);
+      padding: 4px 14px;
+    }
+    .chip b { font-weight: normal; color: var(--purple); }
+    .field-label { color: var(--gold); }
+    .pixel-input {
+      width: 100%;
+      background: var(--ink);
+      color: var(--gold);
+      caret-color: transparent;   /* 隱藏原生細游標，統一用下方的像素游標 */
+      border: 3px solid var(--line-hi);
+      box-shadow: inset 3px 3px 0 #000, 3px 3px 0 var(--ink);
+      padding: 10px 12px;
+      text-align: center;
+      outline: none;
+    }
+    .pixel-input::placeholder { color: var(--dim); }
+    .pixel-input:focus {
+      border-color: var(--gold);
+      box-shadow: inset 3px 3px 0 #000, 3px 3px 0 var(--ink), 0 0 0 3px rgba(255, 209, 102, 0.25);
+    }
+    /* 閃爍像素游標：位置由 JS 依文字寬度計算（空白時在正中央） */
+    .input-wrap { position: relative; }
+    .pixel-caret {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 3px;
+      height: 18px;
+      margin-top: -9px;
+      background: var(--gold);
+      animation: blink 0.8s steps(1) infinite;
+      pointer-events: none;
+    }
+    .pixel-input:not(:focus):not(:placeholder-shown) + .pixel-caret { display: none; }   /* 已輸入且未聚焦時隱藏 */
+
+    /* ============ 題目頁 ============ */
+    .hud {
+      background: rgba(5, 4, 15, 0.85);
+      border: 3px solid var(--line);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 10px;
+    }
+    .hud-stage { color: var(--gold); }
+    .hud-pct { color: var(--grass); }
+    .led-block {
+      width: 100%;
+      height: 10px;
+      background: #14123a;
+      border: 2px solid var(--ink);
+    }
+    .led-block.active {
+      background: var(--gold);
+      box-shadow: inset -2px -2px 0 var(--gold-dk), 0 0 6px rgba(255, 209, 102, 0.6);
+    }
+    .led-block.current {
+      background: var(--grass);
+      box-shadow: inset -2px -2px 0 var(--grass-dk), 0 0 8px rgba(143, 225, 75, 0.8);
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    /* ===== 最後一題：FINAL 標示 ===== */
+    .final-badge {
+      background: var(--red);
+      color: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: inset -2px -2px 0 var(--red-dk), 2px 2px 0 var(--ink);
+      padding: 0 6px;
+      line-height: 16px;
+      letter-spacing: 0.1em;
+      animation: finalPop 0.5s steps(4) 1, finalGlow 1.2s steps(2) 0.5s infinite;
+    }
+    @keyframes finalPop {
+      0%   { transform: scale(1.5); }
+      50%  { transform: scale(0.85); }
+      75%  { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+    @keyframes finalGlow {
+      0%   { filter: none; }
+      50%  { filter: drop-shadow(0 0 5px var(--red-hi)); }
+    }
+    .is-final .led-block.current {
+      background: var(--red);
+      box-shadow: inset -2px -2px 0 var(--red-dk), 0 0 10px rgba(255, 77, 109, 0.9);
+    }
+    .is-final .hud-stage { color: var(--red-hi); }
+    .is-final .hud-pct   { color: var(--red-hi); }
+    .is-final .quest-box {
+      border-color: var(--red);
+      box-shadow: inset 0 0 0 3px var(--ink), 4px 4px 0 var(--ink), 0 0 14px rgba(255, 77, 109, 0.45);
+    }
+    .is-final .quest-tab { background: var(--red); color: #fff; }
+    .is-final .quest-box::after { color: var(--red-hi); }
+
+    .quest-box {
+      position: relative;
+      background: var(--panel-solid);
+      border: 3px solid var(--gold);
+      box-shadow: inset 0 0 0 3px var(--ink), 4px 4px 0 var(--ink);
+      padding: 22px 14px 14px;
+    }
+    .quest-tab {
+      position: absolute;
+      top: -12px;
+      left: 10px;
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      padding: 0 8px;
+      line-height: 18px;
+      letter-spacing: 0.1em;
+    }
+    .quest-box::after {           /* 右上角小星星 */
+      content: '✦';
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      color: var(--gold);
+      font-size: var(--fs-s);
+      animation: blink 1.4s steps(1) infinite;
+    }
+    .quest-text { color: var(--text); }
+
+    .pixel-option {
+      background: var(--raise);
+      color: var(--text);
+      border: 3px solid var(--line);
+      box-shadow: inset -3px -3px 0 #0d0b2a, inset 3px 3px 0 #2c2770, 3px 3px 0 var(--ink);
+      transition: transform 0.08s ease;
+    }
+    .pixel-option:hover {
+      background: var(--raise-hi);
+      border-color: var(--grass);
+      transform: translate(-1px, -1px);
+      box-shadow: inset -3px -3px 0 #0d0b2a, inset 3px 3px 0 #3d37a0, 4px 4px 0 var(--ink);
+    }
+    .pixel-option:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .opt-key {
+      flex: none;
+      display: block;
+      text-align: center;
+      line-height: 18px;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      font-size: var(--fs-s);
+      color: var(--grass);
+      background: var(--ink);
+      border: 2px solid var(--grass-dk);
+    }
+    .pixel-option:hover .opt-key { background: var(--grass); color: var(--ink); border-color: var(--grass); }
+    .pixel-option.picked {
+      background: #123c52;
+      border-color: var(--gold);
+    }
+    .pixel-option.picked .opt-key { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+    /* 回上一題時：上次選的答案用金色虛框標示 */
+    .pixel-option.was-picked { border-color: var(--gold); border-style: dashed; }
+    .pixel-option.was-picked .opt-key { color: var(--gold); border-color: var(--gold); }
+
+    /* 回上一題按鈕 */
+    .back-btn {
+      font-size: 12px !important;
+      color: var(--grass);
+      background: var(--panel-solid);
+      border: 2px solid var(--line-hi);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 8px;
+      line-height: 1;
+    }
+    .back-btn:hover:not(:disabled) { border-color: var(--grass); }
+    .back-btn:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .back-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    /* ============ 結果頁 ============ */
+    .result-kicker { color: var(--gold); letter-spacing: 0.1em; }
+    .result-player { color: var(--muted); }
+    .result-player span { color: var(--red-hi); border-bottom: 2px solid var(--gold); }
+
+    .result-card {
+      position: relative;
+      background: var(--panel-solid);
+      border: 3px solid var(--gold);
+      box-shadow: inset 0 0 0 3px var(--ink), 4px 4px 0 var(--ink), 0 0 24px rgba(179, 136, 255, 0.25);
+      padding: 24px 14px 14px;
+    }
+    #result-icon {
+      flex: none;
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(3px 3px 0 var(--ink));
+    }
+    .result-combo { color: var(--muted); letter-spacing: 0.15em; }
+    .result-subtitle {
+      color: var(--grass);
+      background: var(--ink);
+      border: 2px solid var(--grass-dk);
+      padding: 4px 8px;
+    }
+    .result-quote {
+      color: var(--text);
+      background: var(--ink);
+      border: 2px solid var(--line);
+      padding: 10px 12px;
+      white-space: pre-line;
+    }
+
+    /* ===== 11 種屬性圖鑑 ===== */
+    .dex {
+      background: rgba(10, 9, 32, 0.85);
+      border: 3px solid var(--line);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 10px;
+    }
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr) 1.4fr 1fr;   /* 第 10 格「魔幻時刻」較寬 */
+      gap: 4px;
+    }
+    .dex-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 4px 0 3px;
+      border: 2px solid #1d1a4a;
+      background: #0c0b26;
+    }
+    .dex-item canvas { width: 24px; height: 24px; image-rendering: pixelated; }
+    .dex-item span { color: var(--muted); white-space: nowrap; }
+    .dex-item.off canvas { filter: grayscale(1) brightness(0.6); opacity: 0.45; }
+    .dex-item.off span { color: #3c3d66; }
+    .dex-item.on {
+      border-color: var(--gold);
+      background: #1f1a3f;
+      box-shadow: 0 0 8px rgba(255, 209, 102, 0.6);
+    }
+    .dex-item.on span { color: var(--gold); }
+    @media (max-width: 640px) {
+      .dex-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .stats {
+      background: rgba(5, 4, 15, 0.85);
+      border: 3px solid var(--line);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 10px 12px;
+    }
+    .stats-head { color: var(--gold); }
+    .stats-head span:last-child { color: var(--dim); }
+    .attr-track {
+      width: 100%;
+      height: 10px;
+      background: #14123a;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+    }
+    .attr-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.6s steps(10);
+      background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0, 0, 0, 0.35) 6px 8px);
+    }
+    .attr-light { color: var(--gold); }    .fill-light { background-color: var(--gold); }
+    .attr-dark  { color: var(--purple); }  .fill-dark  { background-color: var(--purple); }
+    .attr-dawn  { color: var(--green); }   .fill-dawn  { background-color: var(--green); }
+    .attr-dusk  { color: var(--red-hi); }  .fill-dusk  { background-color: var(--red); }
+
+    /* Toast */
+    .toast {
+      background: var(--gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    /* Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 8px; }
+    .custom-scroll::-webkit-scrollbar-track { background: var(--ink); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: var(--line-hi); border: 2px solid var(--ink); }
+
+    /* 視窗較矮時收緊上下留白，確保結果頁一屏放得下 */
+    @media (max-height: 760px) {
+      #app-body { padding-top: 12px !important; padding-bottom: 12px !important; }
+    }
+    @media (max-height: 700px) {
+      .result-quote { font-size: 14.67px; line-height: 1.5; padding: 8px 12px; }
+      #page-result { gap: 8px; }
+    }
+    @media (max-height: 660px) {
+      .screen-header .fs-xl, #result-title { font-size: 22px; }
+      .screen-header { padding-top: 6px !important; padding-bottom: 12px !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb, .blink, .bob, .bob-2, .led-block.current, .quest-box::after, .final-badge { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center px-3 pt-2 pb-5 sm:px-4 gap-3">
+
+  <!-- 8-bit 宇宙星空（canvas） -->
+  <canvas id="space-bg" aria-hidden="true"></canvas>
+
+  <!-- CRT Visual Effects -->
+  <div class="crt-overlay"></div>
+  <div class="crt-vignette"></div>
+
+  <!-- 頂部 HUD：測驗名 + 截圖 + 音效開關 -->
+  <div class="topbar">
+    <div class="badge fs-s min-w-0">
+      <canvas data-sprite="rocket" data-scale="2" class="pixelated"></canvas>
+      <span class="truncate" style="color: var(--text);">Marry Xmas 宇宙躍躍欲試測驗</span>
+    </div>
+    <div class="flex items-center gap-2 flex-none whitespace-nowrap" data-shot-ignore>
+      <button onclick="playSfx('click'); captureScreen();" id="cap-btn" class="sound-btn cap-btn en-btn en-btn-s">📷 SHOT</button>
+      <button onclick="toggleAudio()" id="audio-btn" class="sound-btn en-btn en-btn-s">♪ SOUND ON</button>
+    </div>
+  </div>
+
+  <!-- Main Screen Box -->
+  <main class="relative z-20 w-full max-w-xl flex-1 min-h-0 max-h-[880px] flex flex-col pixel-frame rounded-none text-white">
+
+    <!-- Title -->
+    <header class="screen-header text-center px-3 pt-2 pb-4">
+      <h1 class="leading-tight">
+        <span class="title-main fs-xl"><span class="inline-block">千ゼ同人女</span><span class="inline-block">屬性診斷書</span></span>
+      </h1>
+      <div class="xmas-lights" aria-hidden="true"></div>
+    </header>
+
+    <!-- App Dynamic Content Body -->
+    <div id="app-body" class="flex-1 min-h-0 flex flex-col overflow-y-auto custom-scroll px-3 sm:px-5 py-5">
+
+      <!-- PAGE 1: START / NICKNAME -->
+      <section id="page-start" class="w-full text-center my-auto">
+        <!-- Pixel Rocket × Tree × Xeno -->
+        <div class="hero" aria-hidden="true">
+          <canvas data-sprite="rocketHero" data-scale="5" class="pixelated bob"></canvas>
+          <canvas data-sprite="tree" data-scale="5" class="pixelated"></canvas>
+          <canvas data-sprite="xmark" data-scale="5" class="pixelated bob-2"></canvas>
+        </div>
+
+        <div class="mt-6 space-y-3 px-2">
+          <p class="lead fs-l">喜歡<em>千ゼ</em>的你，究竟屬於哪種光譜？</p>
+          <div class="chip fs-m"><b>10</b> 道題目，診斷出你的 CP 屬性！</div>
+        </div>
+
+        <div class="max-w-sm mx-auto mt-10 space-y-5">
+          <div class="text-left">
+            <label for="username" class="field-label block fs-m mb-2 px-1">▶ 請輸入暱稱：</label>
+            <div class="input-wrap">
+              <input
+                type="text"
+                id="username"
+                placeholder="例：一百億%千ゼ推"
+                maxlength="15"
+                autofocus
+                autocomplete="off"
+                class="pixel-input fs-m"
+              />
+              <span class="pixel-caret" aria-hidden="true"></span>
+            </div>
+          </div>
+          <button
+            onclick="playSfx('click'); startQuiz();"
+            class="w-full py-3 pixel-btn-red fs-l flex items-center justify-center gap-3">
+            <span class="blink fs-l" style="line-height:1">▶</span>
+            <span class="en-btn en-btn-l">LIFT OFF!!</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: QUIZ -->
+      <section id="page-quiz" class="hidden w-full flex-col min-h-full justify-between gap-5">
+        <!-- HUD Progress -->
+        <div class="hud w-full">
+          <div class="flex justify-between items-center fs-s mb-1.5">
+            <div class="flex items-center gap-3">
+              <button id="back-btn" onclick="goBack()" class="back-btn en-btn" disabled>◀ BACK</button>
+              <span id="quiz-progress-text" class="hud-stage en-btn en-btn-s">STAGE 01/10</span>
+              <span id="final-badge" class="final-badge en-btn en-btn-s hidden">FINAL</span>
+            </div>
+            <span id="quiz-progress-percent" class="hud-pct en-btn en-btn-s">10%</span>
+          </div>
+          <div id="led-container" class="grid grid-cols-10 gap-1">
+            <div class="led-block current"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+            <div class="led-block"></div>
+          </div>
+        </div>
+
+        <!-- Question Box -->
+        <div class="quest-box my-auto">
+          <div id="quest-tab" class="quest-tab en-btn en-btn-s">Q<span id="question-num">1</span></div>
+          <p id="question-text" class="quest-text fs-l">題目載入中...</p>
+        </div>
+
+        <!-- Options Container -->
+        <div id="options-container" class="grid grid-cols-1 gap-2.5 flex-shrink-0">
+          <!-- Options dynamically rendered -->
+        </div>
+      </section>
+
+      <!-- PAGE 3: RESULT（一屏版） -->
+      <section id="page-result" class="hidden w-full flex-col gap-3 my-auto">
+        <h2 class="result-player fs-m text-center">玩家 <span id="result-username">同人女</span> 的同人女屬性：</h2>
+
+        <!-- Main Result Card -->
+        <div id="main-result-card" class="result-card text-center space-y-2 mt-2">
+          <div class="quest-tab en-btn en-btn-s">DIAGNOSIS COMPLETE</div>
+          <div class="flex items-center justify-center gap-3">
+            <canvas id="result-icon" class="pixelated" width="18" height="18"></canvas>
+            <div class="text-left">
+              <div class="fs-xl tracking-wider" id="result-title">光之同人女</div>
+              <div id="result-combo" class="hidden result-combo fs-s"></div>
+            </div>
+          </div>
+          <div class="result-subtitle fs-s" id="result-subtitle">正午的晴空 (絕對的光明)</div>
+          <div class="result-quote fs-m text-left" id="result-quote"></div>
+        </div>
+
+        <!-- Breakdown Statistics（2×2） -->
+        <div class="stats">
+          <div class="grid grid-cols-2 gap-x-5 gap-y-2 fs-s">
+            <div>
+              <div class="attr-light flex justify-between mb-0.5"><span>[光] 光之同人女</span><span id="score-light-val">0%</span></div>
+              <div class="attr-track"><div id="bar-light" class="attr-fill fill-light"></div></div>
+            </div>
+            <div>
+              <div class="attr-dark flex justify-between mb-0.5"><span>[闇] 闇之同人女</span><span id="score-dark-val">0%</span></div>
+              <div class="attr-track"><div id="bar-dark" class="attr-fill fill-dark"></div></div>
+            </div>
+            <div>
+              <div class="attr-dawn flex justify-between mb-0.5"><span>[黎] 黎明同人女</span><span id="score-dawn-val">0%</span></div>
+              <div class="attr-track"><div id="bar-dawn" class="attr-fill fill-dawn"></div></div>
+            </div>
+            <div>
+              <div class="attr-dusk flex justify-between mb-0.5"><span>[夕] 夕陽同人女</span><span id="score-dusk-val">0%</span></div>
+              <div class="attr-track"><div id="bar-dusk" class="attr-fill fill-dusk"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11 種屬性圖鑑：測到的亮起，其他反灰 -->
+        <div id="dex" class="dex fs-s"><div id="dex-grid" class="dex-grid"></div></div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-3 flex-shrink-0">
+          <button id="shot-btn" onclick="playSfx('click'); saveResultImage();" class="py-2.5 pixel-btn-purple fs-m">截圖保存 ✦</button>
+          <button onclick="playSfx('click'); restartQuiz();" class="py-2.5 pixel-btn-red fs-m">再測一次 ↺</button>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- 存檔提示 SAVED! -->
+  <div id="save-toast" class="save-toast" aria-live="polite">
+    <canvas data-sprite="camera" data-scale="2" class="pixelated"></canvas>
+    <span>SAVED!</span>
+  </div>
+
+  <!-- Message Toast Notice -->
+  <div id="toast-msg" class="toast fixed bottom-6 z-50 px-4 py-2 fs-s transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+    已複製診斷結果到剪貼簿！
+  </div>
+
+  <script>
+    /* Web Audio API - Pure 8-Bit Synthesizer Effects (No external audio files needed) */
+    let audioEnabled = true;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audio-btn');
+      btn.innerText = audioEnabled ? "♪ SOUND ON" : "♪ SOUND OFF";
+      if (audioEnabled) playSfx('click');
+    }
+
+    function playSfx(type) {
+      if (!audioEnabled) return;
+      try {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'stage') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.06); // E5
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'win') {
+          // Arpeggio Fanfare
+          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'square';
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.connect(audioCtx.destination);
+            o.connect(g);
+            g.gain.setValueAtTime(0.15, now + idx * 0.08);
+            g.gain.linearRampToValueAtTime(0.01, now + idx * 0.08 + 0.15);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.15);
+          });
+        }
+      } catch (e) {
+        console.log("Audio SFX notice:", e);
+      }
+    }
+
+    /* Full Question Bank (30 Items) */
+    const questionBank = [
+      {
+        id: 1,
+        question: "Stone Fes上宣告Terraforming動畫確定製作時，你的第一個反應是？",
+        options: [
+          { type: "light", text: "好期待！師徒在同個實驗室進行著同個計劃⋯⋯朝夕相處日日夜夜，謝謝官方發糖！" },
+          { type: "dark", text: "素晴らしい⋯⋯我終於能看到 Xeno 因為與千空失聯而焦急的樣子與聲音了？！請⋯⋯給我更多！" },
+          { type: "dawn", text: "為了慶祝動畫確認製作，腦中馬上浮現各種 Xeno完成營救後重新見到千空的 HE 二創。" },
+          { type: "dusk", text: "立刻翻原作回味。Xeno的表情太心疼⋯⋯不過⋯⋯還是會相見的所以！（深呼吸）" }
+        ]
+      },
+      {
+        id: 2,
+        question: "關於以下千空與Xeno的劇情，哪一段最讓你反覆觀看100億次？",
+        options: [
+          { type: "light", text: "Xeno 被俘虜時期，明明被監禁，卻開心和千空玩泡泡與討論各種科學實驗。" },
+          { type: "dark", text: "絕對當然是下達狙擊指令那段⋯⋯千空倒下時Xeno各種細微表情，超級喜歡！" },
+          { type: "dawn", text: "南美石化後，兩人再次聯手造火箭，毫無保留的完美合作，太優雅了！" },
+          { type: "dusk", text: "NASA時期的師徒回憶，就算知道這份溫馨歲月即將被一顆貫穿胸膛的子彈覆上新的篇章。" }
+        ]
+      },
+      {
+        id: 3,
+        question: "NASA白袍Xeno、NASA黑衣Xeno、黑叉叉城堡Xeno、簍空叉Xeno，極限喜歡四選一！",
+        options: [
+          { type: "light", text: "NASA白袍Xeno：帶領少年千空探索宇宙的啟蒙恩師，美麗的笑容so elegant——" },
+          { type: "dark", text: "黑叉叉城堡Xeno：剛出場的大BOSS模式，危險性感的氣場讓人崩潰與著迷。" },
+          { type: "dawn", text: "簍空叉Xeno：成為科學王國的夥伴，當黑暗過去後，迎向未來的黎明Let's Lift-off！" },
+          { type: "dusk", text: "NASA黑衣Xeno：儘管說出Science is Power，仍與千空持續對話。慢慢走向不可挽回宿命⋯⋯讚。" }
+        ]
+      },
+      {
+        id: 4,
+        question: "千空哪一項發明，最讓你擁有「師徒好香」的讚嘆？",
+        options: [
+          { type: "light", text: "石之世界的火箭" },
+          { type: "dark", text: "火藥與槍" },
+          { type: "dawn", text: "小小千空的火箭" },
+          { type: "dusk", text: "抗生素" }
+        ]
+      },
+      {
+        id: 5,
+        question: "Xeno哪一項發明/實驗，最讓你擁有「師徒好香」的讚嘆？",
+        options: [
+          { type: "light", text: "SENKU 11的火箭引擎" },
+          { type: "dark", text: "射穿千空胸膛的槍" },
+          { type: "dawn", text: "舊世界的氦-3計畫提案" },
+          { type: "dusk", text: "石之世界讓千空目不暇給的飛機" }
+        ]
+      },
+      {
+        id: 6,
+        question: "下列哪一段師徒台詞，讓你最興奮呢？",
+        options: [
+          { type: "light", text: "Z=199・Dr.Xeno加入科學王國了！" },
+          { type: "dark", text: "Z=159・（真的可以確實殺掉他嗎？）「嗯，無所謂。」" },
+          { type: "dawn", text: "Z=168・你還活著啊，Dr.千空——史丹利殺人不可能失敗。也就是說你破解子彈順利活下來了。真是太優雅了——" },
+          { type: "dusk", text: "Z=154・我要將敵軍的科學領袖——暗殺掉！／拘禁起來！" }
+        ]
+      },
+      {
+        id: 7,
+        question: "下列哪一段師徒台詞，讓你心臟漏一拍呢？",
+        options: [
+          { type: "light", text: "Z=156・首次通信落款：Science is Elegant. From NASA Dr. X" },
+          { type: "dark", text: "Z=199・反派角色就讓我一肩扛下吧，換言之，就是擔任闇之科學家！千空則能以光之科學家的身分，率領大家走向未來。" },
+          { type: "dawn", text: "Z=155・Dr.賽諾⋯是我在製作第一支火箭時⋯⋯可以稱為我「科學恩師」的人啊——" },
+          { type: "dusk", text: "Z=156・Science is Power. 你的火箭跟彈道飛彈，本質上其實是一樣的。" }
+        ]
+      },
+      {
+        id: 8,
+        question: "請憑第一直覺，選出最喜歡的漫畫章節標題。",
+        options: [
+          { type: "light", text: "Z=156 兩個科學家" },
+          { type: "dark", text: "Z=159 LOCK ON" },
+          { type: "dawn", text: "Z=200 FUTURE ENGINE" },
+          { type: "dusk", text: "Z=152 DOCTOR VS DOCTOR" }
+        ]
+      },
+      {
+        id: 9,
+        question: "請憑第一直覺，選出最喜歡的漫畫章節標題。",
+        options: [
+          { type: "light", text: "Z=217 科學的挑戰者" },
+          { type: "dark", text: "Terraforming" },
+          { type: "dawn", text: "Z=192 直到重逢的那天" },
+          { type: "dusk", text: "Z=170 看著同一個月亮" }
+        ]
+      },
+      {
+        id: 10,
+        question: "下列哪種Paro(AU)最讓你看了ドキドキ！心癢難耐！大好き！",
+        options: [
+          { type: "light", text: "現代校園：溫馨輕鬆的師生日常" },
+          { type: "dark", text: "一方死亡if" },
+          { type: "dawn", text: "千空戰敗囚禁If" },
+          { type: "dusk", text: "末日毀滅If" }
+        ]
+      },
+      {
+        id: 11,
+        question: "現在請閉上眼回想「師徒兩人在北美洲隔空對峙時，彼此心照不宣推算對方行動的鬥智交鋒」，請問你現在的情緒是？",
+        options: [
+          { type: "light", text: "如果這都不是愛⋯⋯兩位絕對是世界上最美好的科學羈絆！！" },
+          { type: "dark", text: "昔日戰友反目成仇，相愛相殺⋯⋯讚啦！" },
+          { type: "dawn", text: "這是少年漫畫，所以我相信會有HE的（閉眼）不然，還有二創啊⋯⋯！！" },
+          { type: "dusk", text: "痛並快樂著！明明最初因為科學而相識，如今卻又將科學化為干戈傷害對方。" }
+        ]
+      },
+      {
+        id: 12,
+        question: "即使立場不同，Xeno卻依然對千空的科學天賦抱持讚賞與狂熱，你的想法是？",
+        options: [
+          { type: "light", text: "愛是藏不住的！結婚！" },
+          { type: "dark", text: "這種「我想讚美你也想毀了你」的扭曲⋯⋯好興奮⋯⋯！" },
+          { type: "dawn", text: "此處該有本，請給我一隻筆讓我寫下師徒光明的未來。" },
+          { type: "dusk", text: "心碎糾結，曾經偷偷偷偷ㄉ期待過BE結局。" }
+        ]
+      },
+      {
+        id: 13,
+        question: "石之世界裡，你最想住在？",
+        options: [
+          { type: "light", text: "登月後，師徒形影不離的實驗室" },
+          { type: "dark", text: "北美洲・被玉米田圍繞的城堡" },
+          { type: "dawn", text: "石神村，從0到有等待Xeno的出現" },
+          { type: "dusk", text: "南美洲的臨時要塞" }
+        ]
+      },
+      {
+        id: 14,
+        question: "面對近日石周邊的猛烈攻勢，你最喜歡？",
+        options: [
+          { type: "light", text: "溫馨貓貓：師徒都是黑貓，卡哇！" },
+          { type: "dark", text: "完結動畫展：黑叉Xeno最高！！！" },
+          { type: "dawn", text: "和服系列：華麗和服超級喜歡。" },
+          { type: "dusk", text: "偵探系列：又可以再來個師徒交鋒。" }
+        ]
+      },
+      {
+        id: 15,
+        question: "當千空發現敵人是昔日恩師時，你覺得千空第一時間會是？",
+        options: [
+          { type: "light", text: "瞬間明瞭敵方科學程度如此之高的原因，原來是Xeno⋯⋯那可真令人躍躍欲試！" },
+          { type: "dark", text: "意識到在意的人成為敵人，閃過錯愕和那一句「Science is power.」" },
+          { type: "dawn", text: "雖然是敵人，但他的恩師還活著，或許未來有機會能攜手並肩。" },
+          { type: "dusk", text: "科學交鋒染上一層舊日記憶，懷念的情緒短暫蓋過理性。" }
+        ]
+      },
+      {
+        id: 16,
+        question: "石之世界裡，最喜歡的千ゼ鬥智場面？",
+        options: [
+          { type: "light", text: "登月，造火箭時期。" },
+          { type: "dark", text: "北美，極限算計裡互相試探底線。" },
+          { type: "dawn", text: "南美，石化時的千ゼ大告白。" },
+          { type: "dusk", text: "南美，科學討論卻又知道盡頭將至。" }
+        ]
+      },
+      {
+        id: 17,
+        question: "南美航行時，最想看到的千ゼ二創？",
+        options: [
+          { type: "light", text: "暈船、觀星、聊起舊日的溫馨獨處。" },
+          { type: "dark", text: "表面合作卻暗地盤算，如平靜海面下的暗潮洶湧。" },
+          { type: "dawn", text: "Xeno視角，聊起未來的合作，再次遞出獨裁之約。" },
+          { type: "dusk", text: "千空視角，深知終會與追趕者交戰。" }
+        ]
+      },
+      {
+        id: 18,
+        question: "回看千空對科學的執著，你覺得北美時期，在Xeno眼中的千空最像？",
+        options: [
+          { type: "light", text: "耀眼的光，讓人忍不住想靠近，一直看著他發光。" },
+          { type: "dark", text: "敵人，既然無法同行，只好排除障礙。" },
+          { type: "dawn", text: "鏡中倒影，明知對方不可能接受獨裁，依舊想抓入手中。" },
+          { type: "dusk", text: "彈道與火箭本質一樣，最終千空依舊會成為自己。" }
+        ]
+      },
+      {
+        id: 19,
+        question: "如果把兩人的「師徒關係」用溫度來形容，你最喜歡的會是？",
+        options: [
+          { type: "light", text: "冬日暖爐，在一起黏踢踢就很幸福。" },
+          { type: "dark", text: "冷冽寒冬，噴濺的鮮血也會瞬間冷卻。" },
+          { type: "dawn", text: "破曉前的光，雖冷卻能看得見天亮微光。" },
+          { type: "dusk", text: "落日餘暉，南美默契再好，終因理念不同而消散。" }
+        ]
+      },
+      {
+        id: 20,
+        question: "Xeno逐漸融入科學王國陣營後，哪種反差最讓你心動？",
+        options: [
+          { type: "light", text: "原本距離感極強的Dr.X，竟然跟著大家一起實驗、吃飯聊天，可愛！" },
+          { type: "dark", text: "越是表現得配合與從容，越讓人心癢。邪惡小貓絕對有什麼壞心思！" },
+          { type: "dawn", text: "對立瓦解之後，自稱闇之科學家與光之科學家千空並肩。" },
+          { type: "dusk", text: "自我矛盾，站在陰影裡思考是否與少年科學團格格不入。" }
+        ]
+      },
+      {
+        id: 21,
+        question: "「火箭」這個貫穿千空與Xeno命運的發明，你最喜歡哪種詮釋？",
+        options: [
+          { type: "light", text: "乘載著人類的夢想與渴望，每一次發射都是一次心動。" },
+          { type: "dark", text: "本質論，火箭與彈道一體兩面，都是相同的。" },
+          { type: "dawn", text: "在歷經無數次的失敗，終於迎來了成功飛向浩瀚宇宙。" },
+          { type: "dusk", text: "升空越快、飛得越高，與留在地面上的人距離卻更加遙遠。" }
+        ]
+      },
+      {
+        id: 22,
+        question: "尚未成為同盟前，當千ゼ共用一張實驗桌時，你最想看？",
+        options: [
+          { type: "light", text: "筆跡交錯、公式重疊，寫有滿滿的默契是認識多年的證明。" },
+          { type: "dark", text: "討論到一半被現實打斷，必須交戰回到各自陣營。" },
+          { type: "dawn", text: "討論科學到忘我，暫時忘記彼此的對立理念。" },
+          { type: "dusk", text: "儘管科學之路能夠共舞，但終究有曲終人散之時。" }
+        ]
+      },
+      {
+        id: 23,
+        question: "當你創作或看千ゼ同人時，最容易被哪種收尾擊中？",
+        options: [
+          { type: "light", text: "日常甜蜜收尾，嘴角上揚、心裡暖烘烘地意猶未盡。" },
+          { type: "dark", text: "痛到心臟揪緊的虐向或開放式殘酷收尾，後勁強到睡不著。" },
+          { type: "dawn", text: "歷經波折後迎來曙光與重逢，眼眶微濕卻功德圓滿。" },
+          { type: "dusk", text: "淡淡的餘韻與微酸宿命感，如向晚的天色讓人難以忘懷。" }
+        ]
+      },
+      {
+        id: 24,
+        question: "如果把千ゼ比喻成一種天氣或時段，你最直覺想到？",
+        options: [
+          { type: "light", text: "暖陽" },
+          { type: "dark", text: "夜色" },
+          { type: "dawn", text: "清晨" },
+          { type: "dusk", text: "黃昏" }
+        ]
+      },
+      {
+        id: 25,
+        question: "在樹杠婚禮時，假設千ゼ已交往，你覺得兩位會？",
+        options: [
+          { type: "light", text: "某一方暗自打算籌備求婚！" },
+          { type: "dark", text: "科學至上，壓根沒想到結婚話題。" },
+          { type: "dawn", text: "現在還太早，但有個念想也不錯。" },
+          { type: "dusk", text: "某一方產生結婚念頭，但看了對方又覺得是自己想太多。" }
+        ]
+      },
+      {
+        id: 26,
+        question: "如果千ゼ在夜晚單獨對話，話題從實驗室聊到人生選擇，你最想看哪種氛圍？",
+        options: [
+          { type: "light", text: "聊著聊著就笑了出來，氣氛輕鬆又溫暖。" },
+          { type: "dark", text: "只向前看，不提及任何過往。" },
+          { type: "dawn", text: "把過去的隔閡慢慢說開，像夜色褪去、迎來第一道晨光。" },
+          { type: "dusk", text: "語氣很淡、很克制，把許多說不出口的後悔都留在夜風裡。" }
+        ]
+      },
+      {
+        id: 27,
+        question: "當得知有2-way火箭計畫時，你最被哪一點打動？",
+        options: [
+          { type: "light", text: "投票勝利時，千空說：那來做網路吧。" },
+          { type: "dark", text: "千ゼ怎麼可能沒想過，但希望不大，彼此心照不宣沒有提出。" },
+          { type: "dawn", text: "投票勝利時，千空在Xeno耳邊講悄悄話。" },
+          { type: "dusk", text: "投票前一刻的緊張感，如果單程獲勝⋯⋯豈不是希望換絕望。" }
+        ]
+      },
+      {
+        id: 28,
+        question: "如果這份診斷書最後要給出「你的千ゼ指南」，你最希望看到哪句標語？",
+        options: [
+          { type: "light", text: "過甜警告！糖分超標！" },
+          { type: "dark", text: "虐心高風險群！" },
+          { type: "dawn", text: "不確定，但應該是甜>虐吧。" },
+          { type: "dusk", text: "我不知道，就讓答案來決定我的結果。" }
+        ]
+      },
+      {
+        id: 29,
+        question: "若北美那顆子彈終結了千空的性命，你希望看哪一種if！",
+        options: [
+          { type: "light", text: "當然不可能，千空一定會復活！他是主角欸！" },
+          { type: "dark", text: "Xeno成功發展獨裁帝國，卻無限思念他的石神千空。" },
+          { type: "dawn", text: "置死地而後生，會看但⋯⋯會復活的對吧？！" },
+          { type: "dusk", text: "回憶殺，先再重溫一下過往的回憶再讓Xeno面對現實。" }
+        ]
+      },
+      {
+        id: 30,
+        question: "最後一題，你最想對千空與 Xeno 說的一句話是？",
+        options: [
+          { type: "light", text: "一起進行時光機實驗太棒了，請兩位結婚！甜甜蜜蜜！" },
+          { type: "dark", text: "你們這對讓人又愛又恨的科學家，到底還要讓我心動心痛幾次？" },
+          { type: "dawn", text: "不管經歷多少腥風血雨，科學終會讓你們再次交會。" },
+          { type: "dusk", text: "謝謝留下了這麼多讓人揪心又難忘的瞬間，我會永遠記得。" }
+        ]
+      }
+    ];
+
+    /* Attribute Profile Data */
+    const attributeProfiles = {
+      light: {
+        title: "光之同人女",
+        subtitle: "正午的晴空，絕對的光明",
+        icon: "☀️",
+        quote: "「愛是火，愛是光，愛是唯一的神話，我愛你們！They're my SUPER STAR🌟」\n師徒愛相隨，Happy Ending 越甜越好求不虐！",
+        colorClass: "text-[#ffd166]"
+      },
+      dark: {
+        title: "闇之同人女",
+        subtitle: "深夜的黑暗，純粹的沉重",
+        icon: "🖤",
+        quote: "「那一顆子彈，那一場南美槍戰——痛，太痛了！但我好愛這種互相折磨的絕望感。」\n這是劇毒如硫酸的虐，讓你完全沉浸在痛苦、相愛相殺的悲劇美學中！",
+        colorClass: "text-[#b388ff]"
+      },
+      dawn: {
+        title: "黎明同人女",
+        subtitle: "清晨的黎明，從黑夜走向光明",
+        icon: "🌅",
+        quote: "「官方先虐再發糖？歷經北美射擊與南美槍戰後，師徒終於攜手一起製作火箭啦！」\n不論夜有多深，黑暗即將過去，你誓死等待原作的轉機與圓滿，起承轉合最棒啦！",
+        colorClass: "text-[#3ddc97]"
+      },
+      dusk: {
+        title: "夕陽同人女",
+        subtitle: "向晚的黃昏，從光明走入黑夜",
+        icon: "🌇",
+        quote: "「現在越甜，墜落的時候就越甜美。最喜歡 Terraforming 裡，當 Xeno 對於千空生死未卜時的模樣了⋯⋯」\n你是一位詩人，覺得圓滿該伴隨遺憾，享受著從平淡溫馨逐漸走向無可挽回的宿命與悲涼。",
+        colorClass: "text-[#ff8fa3]"
+      }
+    };
+
+    /* Mixed Profiles (tie results)
+       Day cycle: 闇(深夜) → 黎(清晨) → 光(正午) → 夕(黃昏) → 闇
+       Keys are sorted in ATTR_ORDER: light, dark, dawn, dusk */
+    const mixedProfiles = {
+      "dark+dawn": {
+        title: "破曉同人女",
+        subtitle: "凌晨四點，最深的夜但黎明將至",
+        icon: "🌌",
+        quote: "「石化光束降下，全人類滅絕⋯⋯然後再一起攜手並肩。這樣的重逢，才是一百億分！」\n先虐後甜的終極編劇，深信夜越黑，破曉那一刻的光就越耀眼。怎麼能不愛師徒？",
+        colorClass: "bg-gradient-to-r from-[#b388ff] to-[#3ddc97] bg-clip-text text-transparent"
+      },
+      "light+dawn": {
+        title: "旭日同人女",
+        subtitle: "上午的朝陽，光芒一路漸亮",
+        icon: "🌄",
+        quote: "「官方給一顆糖，我就蓋一座糖果工廠！師徒一起做實驗、一起發射火箭⋯⋯未來每天都是好天氣！」\n行動派的甜度製造機，不只吃甜甜，還要親手把糖量提升到一百億%。",
+        colorClass: "bg-gradient-to-r from-[#3ddc97] to-[#ffd166] bg-clip-text text-transparent"
+      },
+      "light+dusk": {
+        title: "午後同人女",
+        subtitle: "午後三點的陽光，溫暖中已有斜影",
+        icon: "☕",
+        quote: "「Xeno 被俘虜的時刻，師徒兩人也太開心了吧⋯⋯玩泡泡！不過，這份平靜不會永遠停在這裡的。」\n在最甜的時刻就已看見了陰影，正因為知道即將失去，才更珍惜每一次相處。",
+        colorClass: "bg-gradient-to-r from-[#ffd166] to-[#ff8fa3] bg-clip-text text-transparent"
+      },
+      "dark+dusk": {
+        title: "墜夜同人女",
+        subtitle: "日落後的深紫，當光明沉入夜色",
+        icon: "🌃",
+        quote: "「從 Science is Elegant 到 Science is Power，一路看著溫度消失⋯⋯」\n享受墜落的全過程，從遺憾到絕望，每一階都要細細品嚐。",
+        colorClass: "bg-gradient-to-r from-[#ff8fa3] to-[#b388ff] bg-clip-text text-transparent"
+      },
+      "light+dark": {
+        title: "日蝕同人女",
+        subtitle: "日全蝕，光與闇同時存在",
+        icon: "🌘",
+        quote: "「上一秒才在科學盛宴，下一刻鮮血飛濺。糖和刀我都要，小孩才做選擇！」\n光闇雙修的混沌型同人女，最愛名為甜蜜與致命的雙面刃！",
+        colorClass: "bg-gradient-to-r from-[#ffd166] to-[#b388ff] bg-clip-text text-transparent"
+      },
+      "dawn+dusk": {
+        title: "魔幻時刻同人女",
+        subtitle: "晨昏交界，光與闇交換的瞬間",
+        icon: "🌗",
+        quote: "「HE 還是 BE 都不重要，我只在乎『轉折』的那一秒！從師徒到敵人、從敵人到夥伴⋯⋯尊い。」\n命運轉捩點的鑑賞家，最愛關係翻轉的那一瞬間。",
+        colorClass: "bg-gradient-to-r from-[#3ddc97] to-[#ff8fa3] bg-clip-text text-transparent"
+      },
+      tri: {
+        title: "極光同人女",
+        subtitle: "極地裡的極光，耀眼奪目",
+        icon: "🌈",
+        quote: "「光明、闇黑、黎明、黃昏？難以選擇，千ゼ的每一種可能我⁠全⁠都⁠要！」\n全光譜的千ゼ百科難得一見，任何結局每一時刻都躍⁠躍⁠欲⁠試！",
+        colorClass: "bg-gradient-to-r from-[#ffd166] via-[#3ddc97] to-[#b388ff] bg-clip-text text-transparent"
+      }
+    };
+
+    const ATTR_ORDER = ['light', 'dark', 'dawn', 'dusk'];
+    const ATTR_LABEL = { light: '光', dark: '闇', dawn: '黎', dusk: '夕' };
+
+    /* Determine result: single top attribute, 2-way tie → mixed, 3-way tie → tri */
+    function getResultProfile() {
+      const maxScore = Math.max(...ATTR_ORDER.map(a => userScores[a]));
+      const top = ATTR_ORDER.filter(a => userScores[a] === maxScore);
+      const comboLabel = top.map(a => ATTR_LABEL[a]).join(' × ');
+      if (top.length === 1) return { profile: attributeProfiles[top[0]], comboLabel: '' };
+      if (top.length === 2) return { profile: mixedProfiles[top.join('+')], comboLabel };
+      return { profile: mixedProfiles.tri, comboLabel };
+    }
+
+    /* Game State Variable */
+    let userName = "";
+    let selectedQuestions = [];
+    let currentQuestionIndex = 0;
+    let userScores = { light: 0, dark: 0, dawn: 0, dusk: 0 };
+
+    /* =====================================================
+       8-bit 像素精靈（Sprites）
+       每個字元 = 1 像素；'.' = 透明；pal 對應顏色
+       ===================================================== */
+    const SPRITES = {
+      rocket: {
+        pal: { W: '#f4f2ff', w: '#b9b4e6', R: '#ff4d6d', C: '#8fe14b', B: '#2f5a14' },
+        rows: [
+          "....RR..........",
+          "....RwWWWWW.....",
+          "..wWWWWWWWWWW...",
+          "..WWWWWWWCCWWWW.",
+          "..RRRRRRWCBWWWWR",
+          "..WWWWWWWCCWWWW.",
+          "..wWWWWWWWWWW...",
+          "....RwWWWWW.....",
+          "....RR.........."
+        ]
+      },
+      // 開始頁大火箭：多帶一段火焰
+      rocketHero: {
+        pal: { W: '#f4f2ff', w: '#b9b4e6', R: '#ff4d6d', C: '#8fe14b', B: '#2f5a14', F: '#ff8c42', Y: '#ffd166' },
+        rows: [
+          ".......RR..........",
+          ".......RwWWWWW.....",
+          ".....wWWWWWWWWWW...",
+          "..YFFWWWWWWWCCWWWW.",
+          "YYYFFRRRRRRWCBWWWWR",
+          "..YFFWWWWWWWCCWWWW.",
+          ".....wWWWWWWWWWW...",
+          ".......RwWWWWW.....",
+          ".......RR.........."
+        ]
+      },
+      ufo: {
+        pal: { c: '#c3f08f', g: '#7dff9a', K: '#05040f', S: '#c9c6e8', s: '#7a77a8', D: '#4a4780', d: '#8fe14b' },
+        rows: [
+          "......ccc......",
+          ".....cgggc.....",
+          "....cgKgKgc....",
+          "....cgggggc....",
+          "..sSSSSSSSSSs..",
+          ".sDLDDLDDLDDLs.",
+          "..sSSSSSSSSSs..",
+          "....d.....d...."
+        ]
+      },
+      // 存檔提示用的小相機
+      camera: {
+        pal: { D: '#3a3360', K: '#05040f', W: '#ffffff', L: '#8fe14b', R: '#ff4d6d' },
+        rows: [
+          "..DDD......",
+          "DDDDDDDDDDD",
+          "DRDDKKKDDDD",
+          "DDDKWLLKDDD",
+          "DDDKLLLKDDD",
+          "DDDDKKKDDDD",
+          "DDDDDDDDDDD"
+        ]
+      },
+      // 戴聖誕帽的小外星人
+      alien: {
+        pal: { R: '#ff4d6d', W: '#ffffff', g: '#7dff9a', K: '#05040f', p: '#ff8fa3' },
+        rows: [
+          ".....RRRW.",
+          "....RRRR..",
+          "...RRRRR..",
+          "..WWWWWWW.",
+          "..ggggggg.",
+          ".gKKgggKKg",
+          ".gKWgggKWg",
+          ".ggggpgggg",
+          "..ggggggg.",
+          "...gg.gg..",
+          "..gg...gg."
+        ]
+      },
+      tree: {
+        pal: { Y: '#ffd166', G: '#3ddc97', g: '#1f8a5c', R: '#ff4d6d', C: '#8fe14b', B: '#8a5a3b' },
+        rows: [
+          ".....Y.....",
+          "....YYY....",
+          ".....G.....",
+          "....GGG....",
+          "...GGRGg...",
+          "....GGg....",
+          "...GGGGg...",
+          "..GGCGGGg..",
+          "...GGGGg...",
+          "..GGGGGYg..",
+          ".GGRGGGGGg.",
+          "GGGGGGGCGgg",
+          "....BBB....",
+          "....BBB...."
+        ]
+      },
+      // Xeno 的 ×
+      xmark: {
+        pal: { X: '#b388ff', x: '#5b3a9e' },
+        rows: [
+          "XX.....XX",
+          "XXX...XXx",
+          ".XXX.XXx.",
+          "..XXXXx..",
+          "...XXx...",
+          "..XXXXX..",
+          ".XXx.XXX.",
+          "XXx...XXX",
+          "Xx.....XX"
+        ]
+      },
+
+      /* ---------- 科學 & 美食小物 ---------- */
+      // 燒杯（綠色藥劑）
+      beaker: {
+        pal: { w: '#bfe9ff', m: '#bfe9ff', G: '#3ddc97', g: '#a6ffcf', o: '#a6ffcf' },
+        rows: [
+          "wwwwwwwwwww",
+          ".w.......w.",
+          ".w.....o.w.",
+          ".w..o....w.",
+          ".wm......w.",
+          ".wGGGGoGGw.",
+          ".wmGGGGGGw.",
+          ".wGGgGGGGw.",
+          ".wmGGGGGgw.",
+          ".wGGGGGGGw.",
+          ".wwwwwwwww."
+        ]
+      },
+      // 錐形瓶（紫色藥劑）
+      flask: {
+        pal: { w: '#bfe9ff', P: '#b388ff', p: '#e2ccff', o: '#e2ccff' },
+        rows: [
+          "...wwwww...",
+          "....w.w....",
+          "....w.w....",
+          "....wow....",
+          "...w...w...",
+          "..w.....w..",
+          "..wPPoPPw..",
+          ".wPPPPPPPw.",
+          ".wPpPPPPPw.",
+          "wPPPPPPpPPw",
+          "wwwwwwwwwww"
+        ]
+      },
+      // 拉麵
+      ramen: {
+        pal: { B: '#c98a4a', s: '#d8d3ff', Y: '#ffd166', e: '#fff6d5', n: '#ff8fa3', g: '#3ddc97', R: '#ff4d6d', W: '#ffffff', D: '#a3203d' },
+        rows: [
+          "...........B....",
+          "..........B..B..",
+          ".........B..B...",
+          "..s.s...B..B....",
+          "...s.s.B..B.....",
+          ".YYeeYnnYgYYYY..",
+          "RRRRRRRRRRRRRRRR",
+          ".RWRRWRRWRRWRRR.",
+          "..RRRRRRRRRRRR..",
+          "....RRRRRRRR....",
+          "....DDDDDDDD...."
+        ]
+      },
+      // 漢堡（聖誕帽款）
+      burgerHat: {
+        pal: { W: '#ffffff', S: '#e8a25a', s: '#fff6d5', G: '#3ddc97', g: '#1f8a5c', Y: '#ffd166', M: '#7a3e22', m: '#a35a32', R: '#ff4d6d', B: '#d18a45' },
+        rows: [
+          "..........WW..",
+          "........RRWW..",
+          "......RRRR....",
+          ".....RRRRR....",
+          "...WWWWWWWW...",
+          "..SSsSSSSsSS..",
+          ".SSSSSSsSSSSS.",
+          "SSsSSSSSSSSsSS",
+          "GGgGGgGGGgGGgG",
+          "YYYYYYYYYYYYYY",
+          "MMMMMMMMMMMMMM",
+          "MmMMMmMMMMmMMM",
+          "RRRRRRRRRRRRRR",
+          "BBBBBBBBBBBBBB",
+          ".BBBBBBBBBBBB."
+        ]
+      },
+      // 玉米（聖誕帽款）
+      cornHat: {
+        pal: { R: '#ff4d6d', H: '#ffffff', Y: '#ffd166', y: '#e0a93a', W: '#fff6d5', G: '#8fe14b', g: '#4c8a1f', s: '#c98a4a' },
+        rows: [
+          "........HH..",
+          "......RRHH..",
+          ".....RRRR...",
+          "....RRRRR...",
+          "..HHHHHHHH..",
+          "...YyYyY....",
+          "...YWYWY....",
+          "...yYyYy....",
+          "..GYWYWYG...",
+          "..GyYyYyG...",
+          ".gGYWYWYGg..",
+          ".gGyYyYyGg..",
+          ".gGGYWYGGg..",
+          "..gGGyGGg...",
+          "...gGGGg....",
+          "....gGg.....",
+          ".....s......"
+        ]
+      }
+    };
+
+    /* 無帽款：拿掉帽子 5 排，補回原本的頂排 */
+    SPRITES.burger = { pal: SPRITES.burgerHat.pal, rows: ["....SSSSSS....", ...SPRITES.burgerHat.rows.slice(5)] };
+    SPRITES.corn = { pal: SPRITES.cornHat.pal, rows: ["....WYW.....", ...SPRITES.cornHat.rows.slice(5)] };
+
+    /* ---------- 像素文字精靈（3×5 小字型）：E=mc²、硝酸結構式 ---------- */
+    const GLYPHS = {
+      E: ["###", "#..", "##.", "#..", "###"],
+      H: ["#.#", "#.#", "###", "#.#", "#.#"],
+      O: ["###", "#.#", "#.#", "#.#", "###"],
+      S: ["###", "#..", "###", "..#", "###"],
+      '=': ["...", "###", "...", "###", "..."],
+      m: [".....", "####.", "#.#.#", "#.#.#", "#.#.#"],
+      c: ["...", ".##", "#..", "#..", ".##"],
+      '²': ["##.", "..#", ".#.", "###", "..."],
+      N:   ["#..#", "##.#", "#.##", "#..#", "#..#"],
+      O4:  ["####", "#..#", "#..#", "#..#", "####"],
+
+      // E=mc² 專用的粗體字（高 8 格）
+      bE:  ["#####", "##...", "##...", "####.", "##...", "##...", "##...", "#####"],
+      bEq: [".....", ".....", ".....", "#####", ".....", ".....", "#####", "....."],
+      bm:  ["........", "........", "........", "#######.", "##.##.##", "##.##.##", "##.##.##", "##.##.##"],
+      bc:  [".....", ".....", ".....", ".####", "##...", "##...", "##...", ".####"],
+      b2:  [".##.", "#..#", "..#.", ".#..", "####"]
+    };
+
+    // 在格子上蓋字／畫線，產生 SPRITES 用的 rows
+    function buildGridSprite(w, h, draw, scale = 1, shadowKey = null) {
+      const grid = Array.from({ length: h }, () => Array(w).fill('.'));
+      const glyph = (ch, x, y, key) => GLYPHS[ch].forEach((row, r) =>
+        [...row].forEach((p, c) => { if (p === '#') grid[y + r][x + c] = key; }));
+      const hline = (x0, x1, y, key) => { for (let x = x0; x <= x1; x++) grid[y][x] = key; };
+      const vline = (x, y0, y1, key) => { for (let y = y0; y <= y1; y++) grid[y][x] = key; };
+      draw({ glyph, hline, vline });
+      if (shadowKey) {                                   // 右下 1 格投影
+        for (let r = h - 2; r >= 0; r--) for (let c = w - 2; c >= 0; c--) {
+          if (grid[r][c] !== '.' && grid[r][c] !== shadowKey && grid[r + 1][c + 1] === '.') grid[r + 1][c + 1] = shadowKey;
+        }
+      }
+      let rows = grid.map(r => r.join(''));
+      if (scale > 1) {
+        rows = rows.flatMap(r => Array(scale).fill([...r].map(ch => ch.repeat(scale)).join('')));
+      }
+      return rows;
+    }
+
+    // E = mc²
+    SPRITES.emc2 = {
+      pal: { R: '#8fe14b', G: '#ffd166' },   // E=mc 千空草綠；² 星光金
+      rows: buildGridSprite(33, 8, ({ glyph }) => {
+        glyph('bE', 0, 0, 'R');
+        glyph('bEq', 7, 0, 'R');
+        glyph('bm', 14, 0, 'R');
+        glyph('bc', 23, 0, 'R');
+        glyph('b2', 29, 0, 'G');
+      })
+    };
+
+    //          O
+    //          ‖
+    //  H-O-N⁺           硝酸 HNO₃ 結構式（路易斯結構，含形式電荷）
+    //          |
+    //          O⁻
+    SPRITES.hno3 = {
+      pal: { H: '#eef0ff', O: '#ff8fa3', N: '#ffd166', b: '#8fe14b', c: '#eef0ff' },
+      rows: buildGridSprite(23, 25, ({ glyph, hline, vline }) => {
+        glyph('O4', 15, 0, 'O');
+        vline(15, 6, 8, 'b'); vline(18, 6, 8, 'b');           // N=O 雙鍵
+        glyph('H', 0, 10, 'H');  hline(4, 5, 12, 'b');        // H─O
+        glyph('O4', 7, 10, 'O'); hline(12, 13, 12, 'b');      // O─N
+        glyph('N', 15, 10, 'N');
+        hline(20, 22, 9, 'c'); vline(21, 8, 10, 'c');         // 形式電荷 +
+        vline(16, 16, 18, 'b'); vline(17, 16, 18, 'b');       // N─O 單鍵
+        glyph('O4', 15, 20, 'O');
+        hline(20, 22, 22, 'c');                               // 形式電荷 −
+      })
+    };
+
+    function drawSprite(ctx, name, x, y, opts = {}) {
+      const sp = SPRITES[name];
+      const flip = opts.flip || false;
+      const w = sp.rows[0].length;
+      for (let r = 0; r < sp.rows.length; r++) {
+        const row = sp.rows[r];
+        for (let c = 0; c < w; c++) {
+          const ch = row[c];
+          if (ch === '.') continue;
+          const color = (opts.pal && opts.pal[ch]) || sp.pal[ch];
+          if (!color) continue;
+          ctx.fillStyle = color;
+          ctx.fillRect(x + (flip ? w - 1 - c : c), y + r, 1, 1);
+        }
+      }
+    }
+
+    /* 把 <canvas data-sprite="..."> 畫成像素圖 */
+    function renderSpriteCanvases() {
+      document.querySelectorAll('canvas[data-sprite]').forEach(cv => {
+        const sp = SPRITES[cv.dataset.sprite];
+        const scale = Number(cv.dataset.scale || 2);
+        cv.width = sp.rows[0].length;
+        cv.height = sp.rows.length;
+        cv.style.width = cv.width * scale + 'px';
+        cv.style.height = cv.height * scale + 'px';
+        drawSprite(cv.getContext('2d'), cv.dataset.sprite, 0, 0);
+      });
+    }
+
+    /* 把 emoji 畫在 18×18 小畫布再放大 → 自動變像素風 */
+    function drawPixelEmoji(cv, emoji) {
+      const ctx = cv.getContext('2d');
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = '15px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      ctx.fillText(emoji, cv.width / 2, cv.height / 2 + 1);
+    }
+
+    /* 標題列下的聖誕燈串 */
+    function buildXmasLights() {
+      const wrap = document.querySelector('.xmas-lights');
+      wrap.innerHTML = '';
+      const count = Math.max(8, Math.floor(wrap.offsetWidth / 22));
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement('span');
+        b.className = `bulb b${i % 4}`;
+        wrap.appendChild(b);
+      }
+    }
+
+    /* =====================================================
+       8-bit 宇宙背景：星雲 + 閃爍星星 + 行星 + 飛越物
+       以低解析度 canvas 繪製，再用 pixelated 放大
+       ===================================================== */
+    const Space = (() => {
+      const cvs = document.getElementById('space-bg');
+      const ctx = cvs.getContext('2d');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+      const XMAS = ['#ff4d6d', '#3ddc97', '#ffd166', '#8fe14b'];
+      const rand = (a, b) => a + Math.random() * (b - a);
+
+      let W, H, PX, bgLayer, planetLayer;
+      let stars = [], movers = [], meteors = [];
+      let time = 0, last = 0, nextBig = 2, nextMeteor = 1.5;
+
+      function makeLayer() {
+        const c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        return c;
+      }
+      const dither = (x, y) => (BAYER[y & 3][x & 3] + 0.5) / 16;
+
+      /* 夜空漸層 + 抖色星雲 */
+      function buildBackground() {
+        bgLayer = makeLayer();
+        const g = bgLayer.getContext('2d');
+        const top = [5, 4, 18], mid = [12, 9, 44], bot = [26, 12, 54];
+        for (let y = 0; y < H; y++) {
+          const t = y / H;
+          const a = t < 0.6 ? top : mid, b = t < 0.6 ? mid : bot;
+          const k = t < 0.6 ? t / 0.6 : (t - 0.6) / 0.4;
+          g.fillStyle = `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
+          g.fillRect(0, y, W, 1);
+        }
+        const nebulae = [
+          { x: 0.25, y: 0.35, r: 0.42, pal: ['#140f3d', '#22145a', '#35196f'] },   // 紫
+          { x: 0.80, y: 0.70, r: 0.38, pal: ['#0b1d3f', '#0f2f57', '#15466b'] },   // 藍綠
+          { x: 0.55, y: 0.05, r: 0.25, pal: ['#1d0f3a', '#2e1450', '#401a5e'] }    // 洋紅
+        ];
+        const S = Math.max(W, H);
+        for (const n of nebulae) {
+          const cx = n.x * W, cy = n.y * H, rr = n.r * S;
+          const x0 = Math.max(0, Math.floor(cx - rr)), x1 = Math.min(W, Math.ceil(cx + rr));
+          const y0 = Math.max(0, Math.floor(cy - rr)), y1 = Math.min(H, Math.ceil(cy + rr));
+          for (let y = y0; y < y1; y++) {
+            for (let x = x0; x < x1; x++) {
+              const d = Math.hypot(x - cx, (y - cy) * 1.4) / rr;
+              if (d >= 1) continue;
+              const noise = 0.55 + 0.25 * Math.sin(x * 0.09 + y * 0.05) + 0.2 * Math.sin(x * 0.031 - y * 0.12 + 1.3);
+              const v = (1 - d) * (1 - d) * noise * 1.6;
+              const lvl = Math.min(3, Math.floor(v * 3 + dither(x, y)));
+              if (lvl > 0) { g.fillStyle = n.pal[lvl - 1]; g.fillRect(x, y, 1, 1); }
+            }
+          }
+        }
+      }
+
+      /* 球體打光（光源左上）＋ 抖色 */
+      function paintBall(g, cx, cy, r, pal, bands) {
+        for (let y = -r; y <= r; y++) {
+          for (let x = -r; x <= r; x++) {
+            const d2 = x * x + y * y;
+            if (d2 > r * r) continue;
+            const nz = Math.sqrt(1 - d2 / (r * r));
+            let l = (-x * 0.55 - y * 0.6) / r * 0.55 + nz * 0.55;
+            if (bands) l += Math.sin((y / r) * 7) * 0.08;
+            const idx = Math.max(0, Math.min(pal.length - 1, Math.floor((1 - l) * pal.length * 0.9 + dither(cx + x, cy + y) - 0.2)));
+            g.fillStyle = pal[idx];
+            g.fillRect(cx + x, cy + y, 1, 1);
+          }
+        }
+      }
+
+      function paintRing(g, cx, cy, r, front) {
+        const a = r * 1.95, b = r * 0.48;
+        for (let y = -Math.ceil(b); y <= Math.ceil(b); y++) {
+          if (front ? y < 0 : y >= 0) continue;
+          for (let x = -Math.ceil(a); x <= Math.ceil(a); x++) {
+            const e = (x / a) ** 2 + (y / b) ** 2;
+            if (e > 1 || e < 0.62) continue;
+            if (!front && x * x + y * y <= r * r) continue;
+            g.fillStyle = e > 0.86 ? '#c99a3a' : (e > 0.74 ? '#ffd166' : '#8f6a2a');
+            g.fillRect(Math.round(cx + x), Math.round(cy + y), 1, 1);
+          }
+        }
+      }
+
+      function buildPlanets() {
+        planetLayer = makeLayer();
+        const g = planetLayer.getContext('2d');
+        const m = Math.min(W, H);
+        // 1) 帶環紫色行星（右上）
+        const r1 = Math.max(9, Math.round(m * 0.085));
+        const p1 = { x: Math.round(W * 0.88), y: Math.round(H * 0.17) };
+        paintRing(g, p1.x, p1.y, r1, false);
+        paintBall(g, p1.x, p1.y, r1, ['#e2ccff', '#b388ff', '#8f6ad8', '#5b3a9e', '#2e1c5c'], true);
+        paintRing(g, p1.x, p1.y, r1, true);
+        // 2) 聖誕吊飾行星（左下）：紅球 + 金色蓋 + 掛環
+        const r2 = Math.max(7, Math.round(m * 0.06));
+        const p2 = { x: Math.round(W * 0.1), y: Math.round(H * 0.84) };
+        paintBall(g, p2.x, p2.y, r2, ['#ffc2cd', '#ff8fa3', '#ff4d6d', '#b3263f', '#5e1020']);
+        g.fillStyle = '#05040f';
+        const capW = Math.max(4, Math.round(r2 * 0.7));
+        g.fillRect(p2.x - Math.floor(capW / 2) - 1, p2.y - r2 - 3, capW + 2, 4);
+        g.fillStyle = '#ffd166';
+        g.fillRect(p2.x - Math.floor(capW / 2), p2.y - r2 - 2, capW, 2);
+        g.fillStyle = '#b8860b';
+        g.fillRect(p2.x - Math.floor(capW / 2), p2.y - r2, capW, 1);
+        g.fillStyle = '#ffd166';
+        g.fillRect(p2.x - 1, p2.y - r2 - 5, 3, 1);
+        g.fillRect(p2.x - 1, p2.y - r2 - 4, 1, 1);
+        g.fillRect(p2.x + 1, p2.y - r2 - 4, 1, 1);
+        // 吊飾上的金色條紋
+        g.fillStyle = 'rgba(255, 209, 102, 0.85)';
+        for (let x = -r2; x <= r2; x++) {
+          const yy = Math.round(Math.sin(x / r2 * 3.1) * 1.5);
+          if (x * x + yy * yy < r2 * r2 * 0.6) g.fillRect(p2.x + x, p2.y + yy, 1, 1);
+        }
+        // 3) 小月亮（左上）
+        const r3 = Math.max(3, Math.round(m * 0.025));
+        paintBall(g, Math.round(W * 0.14), Math.round(H * 0.13), r3, ['#fff6d5', '#d8d0b0', '#8f88a8', '#4a4570']);
+        // 4) 遠方藍綠小星球（右下）
+        const r4 = Math.max(3, Math.round(m * 0.03));
+        paintBall(g, Math.round(W * 0.92), Math.round(H * 0.62), r4, ['#d4f7a8', '#8fe14b', '#4c8a1f', '#1f3f12']);
+      }
+
+      function buildStars() {
+        stars = [];
+        const count = Math.round((W * H) / 70);
+        const colors = ['#ffffff', '#ffffff', '#fff6d5', '#bfe9ff', '#ffd166', '#ffc2e0'];
+        for (let i = 0; i < count; i++) {
+          const layer = Math.random() < 0.6 ? 0 : (Math.random() < 0.75 ? 1 : 2);
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            layer,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            big: layer === 2 && Math.random() < 0.5,
+            period: rand(1.2, 4),
+            phase: Math.random() * 10,
+            alpha: layer === 0 ? 0.45 : (layer === 1 ? 0.75 : 1)
+          });
+        }
+      }
+
+      function resize() {
+        PX = window.innerWidth < 640 ? 3 : 4;
+        W = Math.ceil(window.innerWidth / PX);
+        H = Math.ceil(window.innerHeight / PX);
+        cvs.width = W;
+        cvs.height = H;
+        ctx.imageSmoothingEnabled = false;
+        buildBackground();
+        buildPlanets();
+        buildStars();
+        movers = movers.filter(m => m.x > -60 && m.x < W + 60);
+        if (reduceMotion) draw();
+      }
+
+      /* ---------- 飛越物 ---------- */
+      /* 飛越物出現機率：漢堡、玉米各有戴帽／不戴帽兩款（各 5%） */
+      const SPAWN_TABLE = [
+        ['rocket', 10], ['ufo', 10], ['alien', 10],
+        ['emc2', 10], ['hno3', 10], ['beaker', 10], ['flask', 10],
+        ['ramen', 10],
+        ['burger', 5], ['burgerHat', 5], ['corn', 5], ['cornHat', 5]
+      ];
+      let lastKind = null;
+
+      function spawnBig() {
+        // 依權重抽一種，避免連續兩次同一種（戴帽／不戴帽算同一種）
+        const base = k => k.replace(/Hat$/, '');
+        const table = SPAWN_TABLE.filter(([k]) => base(k) !== base(lastKind || ''));
+        let r = Math.random() * table.reduce((s, [, w]) => s + w, 0);
+        let kind = table[0][0];
+        for (const [k, w] of table) { if ((r -= w) < 0) { kind = k; break; } }
+        lastKind = kind;
+
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        const y = rand(0.1, 0.85) * H;
+        if (kind === 'rocket') {
+          movers.push({ kind, dir, x: dir > 0 ? -24 : W + 24, y, vx: dir * rand(22, 32), vy: -rand(1, 5) });
+        } else if (kind === 'ufo') {
+          movers.push({ kind, dir, x: dir > 0 ? -20 : W + 20, y, baseY: y, vx: dir * rand(14, 20), wob: rand(3, 6), ph: Math.random() * 6 });
+        } else {
+          // 外星人與科學／美食小物：慢慢飄、上下輕晃
+          const wpx = SPRITES[kind === 'alien' ? 'alien' : kind].rows[0].length;
+          movers.push({ kind: kind === 'alien' ? 'alien' : 'float', sprite: kind, dir,
+            x: dir > 0 ? -wpx - 4 : W + 4, y, baseY: y,
+            vx: dir * rand(7, 12), vy: rand(-2, 2), ph: Math.random() * 6 });
+        }
+      }
+
+      function spawnMeteor() {
+        meteors.push({ x: rand(W * 0.3, W * 1.05), y: rand(-5, H * 0.45), vx: -rand(70, 110), vy: rand(30, 50), life: 0, max: rand(0.6, 1.1) });
+      }
+
+      function drawFlame(x, y, dir) {
+        const len = 2 + Math.floor(Math.random() * 3);
+        for (let i = 0; i < len; i++) {
+          ctx.fillStyle = i === 0 ? '#ffd166' : (i < 2 ? '#ff8c42' : '#ff4d6d');
+          const fx = dir > 0 ? x - 1 - i : x + i;
+          ctx.fillRect(fx, y + 4, 1, 1);
+          if (i < len - 1) { ctx.fillRect(fx, y + 3, 1, 1); ctx.fillRect(fx, y + 5, 1, 1); }
+        }
+      }
+
+      /* ---------- 繪製 ---------- */
+      function draw() {
+        ctx.drawImage(bgLayer, 0, 0);
+
+        // 星星（三層視差，慢慢往左漂）
+        for (const s of stars) {
+          const tw = Math.sin((time + s.phase) * (6.28 / s.period));
+          if (s.layer > 0 && tw < -0.6) continue;           // 閃爍：暫時熄滅
+          const x = Math.floor(((s.x % W) + W) % W), y = Math.floor(s.y);
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.fillRect(x, y, 1, 1);
+          if (s.big && tw > 0.3) {                           // 十字星芒
+            ctx.globalAlpha = s.alpha * 0.6;
+            ctx.fillRect(x - 1, y, 1, 1); ctx.fillRect(x + 1, y, 1, 1);
+            ctx.fillRect(x, y - 1, 1, 1); ctx.fillRect(x, y + 1, 1, 1);
+            if (tw > 0.85) {
+              ctx.globalAlpha = s.alpha * 0.3;
+              ctx.fillRect(x - 2, y, 1, 1); ctx.fillRect(x + 2, y, 1, 1);
+              ctx.fillRect(x, y - 2, 1, 1); ctx.fillRect(x, y + 2, 1, 1);
+            }
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.drawImage(planetLayer, 0, 0);
+
+        // 流星
+        for (const m of meteors) {
+          const k = 1 - m.life / m.max;
+          const trail = ['#ffffff', '#ffffff', '#bfe9ff', '#8fe14b', '#8fe14b', '#b388ff', '#5b3a9e', '#5b3a9e'];
+          for (let i = trail.length - 1; i >= 0; i--) {
+            ctx.globalAlpha = k * (1 - i / trail.length);
+            ctx.fillStyle = trail[i];
+            ctx.fillRect(Math.round(m.x - m.vx * 0.012 * i), Math.round(m.y - m.vy * 0.012 * i), 1, 1);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        // 火箭 / UFO / 外星人
+        for (const m of movers) {
+          const x = Math.round(m.x), y = Math.round(m.y);
+          if (m.kind === 'rocket') {
+            drawSprite(ctx, 'rocket', x, y, { flip: m.dir < 0 });
+            drawFlame(m.dir > 0 ? x + 2 : x + 14, y, m.dir);
+          } else if (m.kind === 'ufo') {
+            const step = Math.floor(time * 4);
+            drawSprite(ctx, 'ufo', x, y, { pal: { L: XMAS[step % 4] } });
+            if (step % 2 === 0) {                             // 光束一閃一閃
+              ctx.globalAlpha = 0.25;
+              ctx.fillStyle = '#8fe14b';
+              ctx.fillRect(x + 5, y + 8, 5, 1);
+              ctx.fillRect(x + 4, y + 9, 7, 1);
+              ctx.globalAlpha = 1;
+            }
+          } else if (m.kind === 'alien') {
+            drawSprite(ctx, 'alien', x, y, { flip: m.dir < 0 });
+          } else {
+            drawSprite(ctx, m.sprite, x, y);                 // 科學 / 美食小物（不翻轉，文字才不會反過來）
+          }
+        }
+      }
+
+      function update(dt) {
+        time += dt;
+        for (const s of stars) s.x -= [0.4, 1, 2.2][s.layer] * dt;
+
+        nextBig -= dt;
+        if (nextBig <= 0 && movers.length < 2) { spawnBig(); nextBig = rand(5, 10); }
+        nextMeteor -= dt;
+        if (nextMeteor <= 0) { spawnMeteor(); nextMeteor = rand(2, 5); }
+
+        for (const m of movers) {
+          m.x += m.vx * dt;
+          if (m.kind === 'rocket') m.y += m.vy * dt;
+          else if (m.kind === 'ufo') m.y = m.baseY + Math.round(Math.sin(time * 2 + m.ph) * m.wob);
+          else { m.baseY += m.vy * dt; m.y = m.baseY + Math.round(Math.sin(time * 3 + m.ph) * 2); }
+        }
+        movers = movers.filter(m => m.x > -60 && m.x < W + 60);
+        for (const m of meteors) { m.x += m.vx * dt; m.y += m.vy * dt; m.life += dt; }
+        meteors = meteors.filter(m => m.life < m.max);
+      }
+
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - last) / 1000 || 0);
+        last = ts;
+        update(dt);
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      function start() {
+        resize();
+        let t;
+        window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(resize, 150); });
+        if (reduceMotion) { draw(); return; }
+        requestAnimationFrame(ts => { last = ts; loop(ts); });
+      }
+
+      /* 截圖用：產生一張 w×h 的靜態星空（星雲 + 星星 + 角落行星） */
+      function snapshot(w, h) {
+        const saved = { W, H, bgLayer, planetLayer, stars };
+        W = w; H = h;
+        buildBackground();
+        buildStars();
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const g = c.getContext('2d');
+        g.drawImage(bgLayer, 0, 0);
+        for (const s of stars) {
+          const x = Math.floor(s.x), y = Math.floor(s.y);
+          g.globalAlpha = s.alpha;
+          g.fillStyle = s.color;
+          g.fillRect(x, y, 1, 1);
+          if (s.big) {
+            g.globalAlpha = s.alpha * 0.6;
+            g.fillRect(x - 1, y, 1, 1); g.fillRect(x + 1, y, 1, 1);
+            g.fillRect(x, y - 1, 1, 1); g.fillRect(x, y + 1, 1, 1);
+          }
+        }
+        g.globalAlpha = 1;
+        // 右上帶環行星、左下聖誕吊飾行星（露出一半在角落）
+        paintRing(g, w - 14, 2, 14, false);
+        paintBall(g, w - 14, 2, 14, ['#e2ccff', '#b388ff', '#8f6ad8', '#5b3a9e', '#2e1c5c'], true);
+        paintRing(g, w - 14, 2, 14, true);
+        paintBall(g, 10, h - 14, 11, ['#ffc2cd', '#ff8fa3', '#ff4d6d', '#b3263f', '#5e1020']);
+        g.fillStyle = '#ffd166';
+        g.fillRect(7, h - 27, 7, 2);
+        W = saved.W; H = saved.H; bgLayer = saved.bgLayer; planetLayer = saved.planetLayer; stars = saved.stars;
+        return c;
+      }
+
+      return { start, snapshot };
+    })();
+
+    /* =====================================================
+       截圖保存：用 canvas 重新繪製一張診斷書圖片
+       ===================================================== */
+    function wrapText(ctx, text, maxWidth) {
+      const lines = [];
+      for (const para of text.split('\n')) {
+        let line = '';
+        for (const ch of para) {
+          if (ctx.measureText(line + ch).width > maxWidth && line) {
+            // 避免標點符號落在行首
+            if ('，。！？、」）』…⋯——'.includes(ch) && line.length > 1) {
+              lines.push(line.slice(0, -1));
+              line = line.slice(-1) + ch;
+            } else {
+              lines.push(line);
+              line = ch;
+            }
+          } else {
+            line += ch;
+          }
+        }
+        lines.push(line);
+      }
+      return lines;
+    }
+
+    function pixBox(ctx, x, y, w, h, fill, border) {
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(x + 8, y + 8, w, h);               // 投影
+      ctx.fillStyle = '#05040f';
+      ctx.fillRect(x - 4, y - 4, w + 8, h + 8);       // 外黑框
+      ctx.fillStyle = border;
+      ctx.fillRect(x, y, w, h);                       // 彩色邊
+      ctx.fillStyle = '#05040f';
+      ctx.fillRect(x + 4, y + 4, w - 8, h - 8);
+      ctx.fillStyle = fill;
+      ctx.fillRect(x + 6, y + 6, w - 12, h - 12);
+    }
+
+    async function buildResultImage() {
+      try { await document.fonts.load('22px Cubic11', '千ゼ同人女屬性診斷書'); } catch (e) {}
+
+      const { profile, comboLabel } = getResultProfile();
+      const total = selectedQuestions.length || 10;
+      const pct = a => Math.round((userScores[a] / total) * 100);
+      const F = n => `${n}px Cubic11, monospace`;
+      const Wd = 720, PAD = 44, SC = 4;
+      const innerW = Wd - PAD * 2;
+
+      // ---- 先排版，算出總高度 ----
+      const meas = document.createElement('canvas').getContext('2d');
+      meas.font = F(22);
+      const quoteLines = wrapText(meas, profile.quote, innerW - 96);
+      const L = {};
+      L.kicker = 56;
+      L.title = 92;
+      L.lights = 146;
+      L.player = 184;
+      L.cardTop = 232;
+      L.icon = L.cardTop + 30;
+      L.resTitle = L.icon + 108 + 18;
+      L.combo = L.resTitle + 58;
+      L.sub = (comboLabel ? L.combo + 38 : L.combo + 4);
+      L.quote = L.sub + 60;
+      const quoteH = quoteLines.length * 36 + 30;
+      L.cardBottom = L.quote + quoteH + 28;
+      L.stats = L.cardBottom + 36;
+      const statsH = 16 + 4 * 62;
+      L.footer = L.stats + statsH + 40;
+      const Ht = L.footer + 110;
+
+      // ---- 背景：低解析星空放大 ----
+      const cv = document.createElement('canvas');
+      cv.width = Wd; cv.height = Ht;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const bg = Space.snapshot(Wd / SC, Math.ceil(Ht / SC));
+      ctx.drawImage(bg, 0, 0, bg.width * SC, bg.height * SC);
+
+      // 飛行中的小角色
+      const sprite = (name, x, y, s, opts) => {
+        const sp = SPRITES[name];
+        const tmp = document.createElement('canvas');
+        tmp.width = sp.rows[0].length + 4; tmp.height = sp.rows.length;
+        const tctx = tmp.getContext('2d');
+        drawSprite(tctx, name, name === 'rocket' ? 4 : 0, 0, opts);
+        if (name === 'rocket') {
+          tctx.fillStyle = '#ffd166'; tctx.fillRect(5, 4, 1, 1); tctx.fillRect(5, 3, 1, 1); tctx.fillRect(5, 5, 1, 1);
+          tctx.fillStyle = '#ff8c42'; tctx.fillRect(4, 4, 1, 1); tctx.fillRect(3, 4, 1, 1);
+          tctx.fillStyle = '#ff4d6d'; tctx.fillRect(2, 4, 1, 1);
+        }
+        ctx.drawImage(tmp, x, y, tmp.width * s, tmp.height * s);
+      };
+      sprite('rocket', 18, 10, 3);
+      sprite('ufo', Wd - 130, Ht - 92, 4, { pal: { L: '#3ddc97' } });
+      sprite('alien', Wd / 2 + 210, Ht - 175, 3);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      const shadowText = (txt, x, y, color, size, shadow = '#05040f') => {
+        ctx.font = F(size);
+        ctx.fillStyle = shadow;
+        ctx.fillText(txt, x + 3, y + 3);
+        ctx.fillStyle = color;
+        ctx.fillText(txt, x, y);
+      };
+
+      // ---- 標題 ----
+      shadowText('★ Marry Xmas ★', Wd / 2, L.kicker, '#8fe14b', 22);
+      shadowText('Dr.STONE 千ゼ 同人女屬性診斷書', Wd / 2, L.title, '#ffd166', 33, '#3a1a5c');
+      // 聖誕燈串
+      ctx.fillStyle = '#2a4a2a';
+      ctx.fillRect(PAD, L.lights, innerW, 3);
+      const XM = ['#ff4d6d', '#3ddc97', '#ffd166', '#8fe14b'];
+      for (let i = 0, n = 22; i < n; i++) {
+        const x = PAD + 8 + i * ((innerW - 24) / (n - 1));
+        ctx.fillStyle = XM[i % 4];
+        ctx.fillRect(Math.round(x), L.lights + 3, 8, 11);
+      }
+
+      // ---- 玩家名稱 ----
+      ctx.font = F(22);
+      const pA = '玩家 ', pB = userName, pC = ' 的同人女屬性：';
+      const wA = ctx.measureText(pA).width, wB = ctx.measureText(pB).width, wC = ctx.measureText(pC).width;
+      let px = Wd / 2 - (wA + wB + wC) / 2;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#a3a5d6'; ctx.fillText(pA, px, L.player);
+      ctx.fillStyle = '#ff8fa3'; ctx.fillText(pB, px + wA, L.player);
+      ctx.fillStyle = '#ffd166'; ctx.fillRect(Math.round(px + wA), L.player + 28, Math.round(wB), 3);
+      ctx.fillStyle = '#a3a5d6'; ctx.fillText(pC, px + wA + wB, L.player);
+      ctx.textAlign = 'center';
+
+      // ---- 結果卡 ----
+      pixBox(ctx, PAD, L.cardTop, innerW, L.cardBottom - L.cardTop, '#0f0d2e', '#ffd166');
+      const ic = document.createElement('canvas');
+      ic.width = 18; ic.height = 18;
+      drawPixelEmoji(ic, profile.icon);
+      ctx.drawImage(ic, Wd / 2 - 54, L.icon, 108, 108);
+
+      // 結果名稱（混合屬性用雙色漸層）
+      ctx.font = F(44);
+      const colors = profile.colorClass.match(/#[0-9a-f]{6}/gi) || ['#ffd166'];
+      const tw = ctx.measureText(profile.title).width;
+      ctx.fillStyle = '#05040f';
+      ctx.fillText(profile.title, Wd / 2 + 4, L.resTitle + 4);
+      if (colors.length > 1) {
+        const grad = ctx.createLinearGradient(Wd / 2 - tw / 2, 0, Wd / 2 + tw / 2, 0);
+        colors.forEach((c, i) => grad.addColorStop(i / (colors.length - 1), c));
+        ctx.fillStyle = grad;
+      } else {
+        ctx.fillStyle = colors[0];
+      }
+      ctx.fillText(profile.title, Wd / 2, L.resTitle);
+
+      if (comboLabel) {
+        ctx.font = F(22);
+        ctx.fillStyle = '#a3a5d6';
+        ctx.fillText(`【混合屬性】${comboLabel}`, Wd / 2, L.combo);
+      }
+
+      // 代表意象
+      ctx.fillStyle = '#05040f';
+      ctx.fillRect(PAD + 28, L.sub, innerW - 56, 44);
+      ctx.strokeStyle = '#4c8a1f';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(PAD + 29.5, L.sub + 1.5, innerW - 59, 41);
+      ctx.font = F(22);
+      ctx.fillStyle = '#8fe14b';
+      ctx.fillText(profile.subtitle, Wd / 2, L.sub + 11);
+
+      // 金句
+      ctx.fillStyle = '#05040f';
+      ctx.fillRect(PAD + 28, L.quote, innerW - 56, quoteH);
+      ctx.strokeStyle = '#3b3584';
+      ctx.strokeRect(PAD + 29.5, L.quote + 1.5, innerW - 59, quoteH - 3);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#eef0ff';
+      quoteLines.forEach((ln, i) => ctx.fillText(ln, PAD + 46, L.quote + 16 + i * 36));
+      ctx.textAlign = 'center';
+
+      // ---- 屬性比例 ----
+      pixBox(ctx, PAD, L.stats, innerW, statsH, '#0a0920', '#3b3584');
+      ctx.font = F(22);
+      const rows = [
+        ['light', '[光] 光之同人女', '#ffd166', '#ffd166'],
+        ['dark',  '[闇] 闇之同人女', '#b388ff', '#b388ff'],
+        ['dawn',  '[黎] 黎明同人女', '#3ddc97', '#3ddc97'],
+        ['dusk',  '[夕] 夕陽同人女', '#ff8fa3', '#ff4d6d']
+      ];
+      rows.forEach(([key, label, tc, bc], i) => {
+        const y = L.stats + 24 + i * 62;
+        const v = pct(key);
+        ctx.textAlign = 'left';  ctx.fillStyle = tc; ctx.fillText(label, PAD + 24, y);
+        ctx.textAlign = 'right'; ctx.fillText(`${v}%`, Wd - PAD - 24, y);
+        const bx = PAD + 24, by = y + 30, bw = innerW - 48, bh = 16;
+        ctx.fillStyle = '#05040f'; ctx.fillRect(bx - 3, by - 3, bw + 6, bh + 6);
+        ctx.fillStyle = '#14123a'; ctx.fillRect(bx, by, bw, bh);
+        const fw = Math.round(bw * v / 100);
+        ctx.fillStyle = bc;
+        for (let sx = 0; sx < fw; sx += 12) ctx.fillRect(bx + sx, by, Math.min(10, fw - sx), bh);
+      });
+
+      // ---- 頁尾 ----
+      ctx.textAlign = 'center';
+      shadowText('SenXeno XMAS-PARTY', Wd / 2, L.footer, '#ffd166', 22);
+      ctx.font = F(22);
+      ctx.fillStyle = '#a3a5d6';
+      ctx.fillText('#DrSTONE #千ゼ #同人女屬性診斷', Wd / 2, L.footer + 36);
+
+      return new Promise(resolve => cv.toBlob(resolve, 'image/png'));
+    }
+
+    let shotUrl = null;
+    const safeName = () => (userName || 'player').replace(/[\\/:*?"<>|]/g, '');
+
+    async function saveResultImage() {
+      const btn = document.getElementById('shot-btn');
+      btn.disabled = true;
+      btn.innerText = '生成中⋯';
+      try {
+        const blob = await buildResultImage();
+        saveShot(blob, `千ゼ同人女診斷書_${safeName()}.png`);
+      } catch (e) {
+        console.error(e);
+        showToast('截圖失敗，請改用手機截圖～');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '截圖保存 ✦';
+      }
+    }
+
+    /* 頂部「截圖」：結果頁 → 產生診斷書圖；其他頁 → 擷取目前畫面
+       使用 html-to-image（由瀏覽器自己繪製文字，像素字體位置才準確） */
+    let captureLibLoading = null;
+    function loadCaptureLib() {
+      if (window.htmlToImage) return Promise.resolve();
+      if (!captureLibLoading) {
+        captureLibLoading = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.js';
+          s.onload = resolve;
+          s.onerror = () => { captureLibLoading = null; reject(new Error('html-to-image load failed')); };
+          document.head.appendChild(s);
+        });
+      }
+      return captureLibLoading;
+    }
+
+    /* 把像素字體轉成 data URL 內嵌進截圖（本機檔讀不到就改抓 CDN） */
+    const EMBED_FONTS = [
+      { family: 'Cubic11', sources: ['fonts/Cubic_11.woff2', 'https://cdn.jsdelivr.net/gh/ACh-K/Cubic-11@main/fonts/web/Cubic_11.woff2'] },
+      { family: 'Press Start 2P', sources: ['fonts/PressStart2P.woff2', 'https://fonts.gstatic.com/s/pressstart2p/v16/e3t4euO8T-267oIAQAu6jDQyK3nVivNm4I81.woff2'] }
+    ];
+    let fontEmbedCSS = null;
+    async function getFontEmbedCSS() {
+      if (fontEmbedCSS !== null) return fontEmbedCSS;
+      let css = '';
+      for (const font of EMBED_FONTS) {
+        for (const url of font.sources) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            const dataUrl = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+            css += `@font-face{font-family:'${font.family}';src:url(${dataUrl}) format('woff2');}`;
+            break;
+          } catch (e) { /* 換下一個來源 */ }
+        }
+      }
+      fontEmbedCSS = css;
+      return fontEmbedCSS;
+    }
+
+    async function captureScreen() {
+      if (!document.getElementById('page-result').classList.contains('hidden')) {
+        return saveResultImage();
+      }
+      const btn = document.getElementById('cap-btn');
+      btn.disabled = true;
+      btn.innerText = '📷 ......';
+      try {
+        await loadCaptureLib();
+        const opts = {
+          pixelRatio: 2,
+          width: window.innerWidth,
+          height: window.innerHeight,
+          backgroundColor: '#070618',
+          fontEmbedCSS: await getFontEmbedCSS(),
+          filter: el => !(el.classList && (el.classList.contains('crt-overlay') || el.classList.contains('crt-vignette'))) &&
+                        el.id !== 'toast-msg' && el.id !== 'save-toast' &&
+                        !(el.hasAttribute && el.hasAttribute('data-shot-ignore'))
+        };
+        // 第一次呼叫先暖機（Safari 有時第一張圖片會漏畫）
+        await htmlToImage.toCanvas(document.body, opts).catch(() => {});
+        const shot = await htmlToImage.toCanvas(document.body, opts);
+        const blob = await new Promise(r => shot.toBlob(r, 'image/png'));
+        saveShot(blob, `千ゼ同人女診斷_${safeName()}_${Date.now() % 100000}.png`);
+      } catch (e) {
+        console.error(e);
+        showToast('截圖失敗，請改用手機截圖～');
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '📷 SHOT';
+      }
+    }
+
+    /* 直接儲存截圖（不跳預覽） */
+    function saveShot(blob, fileName) {
+      if (shotUrl) URL.revokeObjectURL(shotUrl);
+      shotUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = shotUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      playSfx('win');
+      const t = document.getElementById('save-toast');
+      t.classList.remove('show');
+      void t.offsetWidth;            // 重新觸發動畫
+      t.classList.add('show');
+    }
+
+    /* Helper Function: Array Shuffle */
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /* 暱稱欄像素游標：跟著文字（置中排列）移動到輸入位置 */
+    (function () {
+      const input = document.getElementById('username');
+      const caret = document.querySelector('.pixel-caret');
+      const mctx = document.createElement('canvas').getContext('2d');
+      function place() {
+        const cs = getComputedStyle(input);
+        mctx.font = `${cs.fontSize} ${cs.fontFamily}`;
+        const v = input.value;
+        const pos = input.selectionStart ?? v.length;
+        const total = mctx.measureText(v).width;
+        const before = mctx.measureText(v.slice(0, pos)).width;
+        const x = input.offsetWidth / 2 - total / 2 + before;
+        caret.style.left = Math.round(x) + 'px';
+        // 重新開始閃爍，打字時游標保持亮著
+        caret.style.animation = 'none'; void caret.offsetWidth; caret.style.animation = '';
+      }
+      ['input', 'focus', 'click', 'keyup', 'select'].forEach(ev => input.addEventListener(ev, place));
+      document.addEventListener('selectionchange', () => { if (document.activeElement === input) place(); });
+      window.addEventListener('resize', place);
+      document.fonts && document.fonts.ready.then(place);
+      place();
+    })();
+
+    /* Start Quiz Logic */
+    function startQuiz() {
+      const input = document.getElementById('username');
+      const name = input.value.trim();
+      if (!name) {
+        showToast("請先輸入玩家暱稱喔！🚀");
+        return;
+      }
+      userName = name;
+      userScores = { light: 0, dark: 0, dawn: 0, dusk: 0 };
+      currentQuestionIndex = 0;
+      picks = [];
+
+      // 抽題規則：
+      //  1. 最後一題（id 30）固定放在第 10 題
+      //  2. 其餘隨機抽 9 題；id 8、9 題目相同，最多只會出現其中一題
+      // 選項順序在開始時就決定好，回上一題時順序不會變
+      const FINAL_ID = 30;
+      const EXCLUSIVE = [8, 9];
+      const pool = shuffleArray(questionBank.filter(q => q.id !== FINAL_ID));
+      const picked = [];
+      for (const q of pool) {
+        if (picked.length === 9) break;
+        if (EXCLUSIVE.includes(q.id) && picked.some(p => EXCLUSIVE.includes(p.id))) continue;
+        picked.push(q);
+      }
+      selectedQuestions = [...picked, questionBank.find(q => q.id === FINAL_ID)];
+      optionOrders = selectedQuestions.map(q => shuffleArray(q.options));
+
+      // Switch Page
+      document.getElementById('page-start').classList.add('hidden');
+      document.getElementById('page-quiz').classList.remove('hidden');
+      document.getElementById('page-quiz').classList.add('flex');
+
+      renderQuestion();
+    }
+
+    /* Render Current Question */
+    function renderQuestion() {
+      const qData = selectedQuestions[currentQuestionIndex];
+      const total = selectedQuestions.length;
+      
+      // Update Progress UI & LED Blocks
+      document.getElementById('quiz-progress-text').innerText = `STAGE ${String(currentQuestionIndex + 1).padStart(2, '0')}/10`;
+      const percent = Math.round(((currentQuestionIndex + 1) / total) * 100);
+      document.getElementById('quiz-progress-percent').innerText = `${percent}%`;
+
+      const ledBlocks = document.querySelectorAll('#led-container .led-block');
+      ledBlocks.forEach((block, idx) => {
+        block.classList.toggle('active', idx < currentQuestionIndex);
+        block.classList.toggle('current', idx === currentQuestionIndex);
+      });
+
+      // Render Question Text
+      document.getElementById('question-num').innerText = currentQuestionIndex + 1;
+      document.getElementById('question-text').innerText = qData.question;
+
+      // 最後一題：FINAL 標示
+      const isFinal = currentQuestionIndex === total - 1;
+      document.getElementById('page-quiz').classList.toggle('is-final', isFinal);
+      const badge = document.getElementById('final-badge');
+      badge.classList.toggle('hidden', !isFinal);
+      if (isFinal) { badge.style.animation = 'none'; void badge.offsetWidth; badge.style.animation = ''; }
+      document.getElementById('quest-tab').firstChild.nodeValue = isFinal ? 'FINAL Q' : 'Q';
+
+      // 選項（使用開始時決定好的順序）
+      const shuffledOptions = optionOrders[currentQuestionIndex];
+      const prevPick = picks[currentQuestionIndex];   // 回上一題時，標出上次選的答案
+      document.getElementById('back-btn').disabled = currentQuestionIndex === 0;
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      optionLocked = false;
+      shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pixel-option w-full px-3 py-2.5 rounded-none text-left fs-m flex items-start gap-2.5';
+        btn.innerHTML = `
+          <span class="opt-key en-btn en-btn-s">${'ABCD'[idx]}</span>
+          <span>${opt.text}</span>
+        `;
+        if (prevPick === opt.type) btn.classList.add('was-picked');
+        btn.onclick = () => {
+          if (optionLocked) return;          // 防連點跳題
+          optionLocked = true;
+          btn.classList.add('picked');
+          playSfx('stage');
+          setTimeout(() => selectOption(opt.type), 220);
+        };
+        optionsContainer.appendChild(btn);
+      });
+      document.getElementById('app-body').scrollTop = 0;
+    }
+    let optionLocked = false;
+    let picks = [];          // 每題選的屬性（index = 題號）
+    let optionOrders = [];   // 每題選項的顯示順序
+
+    /* 依目前已作答的題目重新計算分數 */
+    function recomputeScores() {
+      userScores = { light: 0, dark: 0, dawn: 0, dusk: 0 };
+      picks.slice(0, currentQuestionIndex).forEach(t => { if (userScores.hasOwnProperty(t)) userScores[t]++; });
+    }
+
+    /* 回上一題 */
+    function goBack() {
+      if (optionLocked || currentQuestionIndex === 0) return;
+      playSfx('click');
+      currentQuestionIndex--;
+      recomputeScores();
+      renderQuestion();
+    }
+
+    /* Select Option & Next Step */
+    function selectOption(type) {
+      picks[currentQuestionIndex] = type;
+      currentQuestionIndex++;
+      recomputeScores();
+      if (currentQuestionIndex < selectedQuestions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    /* Show Result Page */
+    function showResult() {
+      playSfx('win');
+      document.getElementById('page-quiz').classList.add('hidden');
+      document.getElementById('page-quiz').classList.remove('flex');
+      document.getElementById('page-result').classList.remove('hidden');
+      document.getElementById('page-result').classList.add('flex');
+
+      document.getElementById('result-username').innerText = userName;
+
+      // Calculate Percentages
+      const total = 10;
+      const lightPct = Math.round((userScores.light / total) * 100);
+      const darkPct = Math.round((userScores.dark / total) * 100);
+      const dawnPct = Math.round((userScores.dawn / total) * 100);
+      const duskPct = Math.round((userScores.dusk / total) * 100);
+
+      // Render Bar Scores
+      document.getElementById('score-light-val').innerText = `${lightPct}%`;
+      document.getElementById('bar-light').style.width = `${lightPct}%`;
+
+      document.getElementById('score-dark-val').innerText = `${darkPct}%`;
+      document.getElementById('bar-dark').style.width = `${darkPct}%`;
+
+      document.getElementById('score-dawn-val').innerText = `${dawnPct}%`;
+      document.getElementById('bar-dawn').style.width = `${dawnPct}%`;
+
+      document.getElementById('score-dusk-val').innerText = `${duskPct}%`;
+      document.getElementById('bar-dusk').style.width = `${duskPct}%`;
+
+      // Determine Main Attribute (ties → mixed profile)
+      const { profile, comboLabel } = getResultProfile();
+      const comboEl = document.getElementById('result-combo');
+      comboEl.innerText = comboLabel ? `【混合屬性】${comboLabel}` : '';
+      comboEl.classList.toggle('hidden', !comboLabel);
+
+      document.getElementById('result-title').innerText = profile.title;
+      document.getElementById('result-title').className = `fs-xl tracking-wider ${profile.colorClass}`;
+      document.getElementById('result-subtitle').innerText = profile.subtitle;
+      drawPixelEmoji(document.getElementById('result-icon'), profile.icon);
+      document.getElementById('result-quote').innerText = profile.quote;
+      renderDex(profile);
+      document.getElementById('app-body').scrollTop = 0;
+    }
+
+    /* 11 種屬性圖鑑：依序 光、闇、黎明、夕陽、破曉、旭日、午後、墜夜、日蝕、魔幻時刻、極光 */
+    const DEX_ORDER = [
+      attributeProfiles.light, attributeProfiles.dark, attributeProfiles.dawn, attributeProfiles.dusk,
+      mixedProfiles['dark+dawn'], mixedProfiles['light+dawn'], mixedProfiles['light+dusk'], mixedProfiles['dark+dusk'],
+      mixedProfiles['light+dark'], mixedProfiles['dawn+dusk'], mixedProfiles.tri
+    ];
+    function renderDex(current) {
+      const grid = document.getElementById('dex-grid');
+      grid.innerHTML = '';
+      DEX_ORDER.forEach(p => {
+        const item = document.createElement('div');
+        item.className = 'dex-item ' + (p === current ? 'on' : 'off');
+        const c = document.createElement('canvas');
+        c.width = 18; c.height = 18;
+        drawPixelEmoji(c, p.icon);
+        const label = document.createElement('span');
+        label.textContent = p.title.replace('同人女', '').replace(/之$/, '');
+        item.append(c, label);
+        grid.appendChild(item);
+      });
+    }
+
+    /* Restart Quiz */
+    function restartQuiz() {
+      document.getElementById('page-result').classList.add('hidden');
+      document.getElementById('page-result').classList.remove('flex');
+      document.getElementById('page-start').classList.remove('hidden');
+      document.getElementById('app-body').scrollTop = 0;
+      document.getElementById('username').focus();
+    }
+
+    /* Copy Result Summary to Clipboard */
+    function copyResultText() {
+      const lightPct = Math.round((userScores.light / 10) * 100);
+      const darkPct = Math.round((userScores.dark / 10) * 100);
+      const dawnPct = Math.round((userScores.dawn / 10) * 100);
+      const duskPct = Math.round((userScores.dusk / 10) * 100);
+
+      const { profile, comboLabel } = getResultProfile();
+
+      const text = `🎄【Dr.STONE 千ゼ 同人女屬性診斷書 (8-BIT)】🚀\n` +
+        `玩家暱稱：${userName}\n` +
+        `診斷主要屬性：【${profile.title}】${comboLabel ? `（${comboLabel}）` : ''}\n` +
+        `${profile.subtitle}\n\n` +
+        `📊 屬性成分配比：\n` +
+        `・[光] 光之同人女：${lightPct}%\n` +
+        `・[闇] 闇之同人女：${darkPct}%\n` +
+        `・[黎] 黎明同人女：${dawnPct}%\n` +
+        `・[夕] 夕陽同人女：${duskPct}%\n\n` +
+        `#DrSTONE #千ゼ #千空 #Xeno #同人女屬性診斷`;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("已複製診斷結果到剪貼簿！📋");
+        }).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast("已複製診斷結果到剪貼簿！📋");
+      } catch (err) {
+        showToast("複製失敗，請手動截圖分享～");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /* Show Toast Notification */
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    // Initialize Canvas Effects
+    window.onload = function() {
+      renderSpriteCanvases();
+      buildXmasLights();
+      Space.start();
+      window.addEventListener("resize", buildXmasLights);
+    };
+  </script>
+</body>
+</html>
